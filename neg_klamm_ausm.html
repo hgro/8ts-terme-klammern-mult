@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klammern ausmultiplizieren</title>
+<meta name="claude:search" content="Interaktives Übungsblatt zum Ausmultiplizieren von Klammern mit negativen Zahlen: Terme in Produkte umwandeln, Klammern auflösen inklusive Minus vor der Klammer und x mal x, und Fehler in Beispiellösungen finden. Zufällige Aufgaben mit gestaffelten Hilfen, Lösungen nach Wartezeit, einer Term-Tastatur fürs Tablet und einer Urkunde. Ähnlich einem digitalen Arbeitsblatt zum Distributivgesetz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, schulisch – ein Arbeitsblatt, das mitdenkt
+   IDEA: der Bogen des Distributivgesetzes – ein Faktor greift nach jedem Glied
+   PICTURE: die Aufgaben selbst; Bögen im Merkkasten, antippbare Glieder beim Fehlersuchen
+   COLOUR and TYPE: Weiß, kräftiges Tintenblau, Tomatenrot für Minus und Fehler; Baloo 2 + Nunito
+   LAYOUT: blaues Kopfband, Reiter, Merkkasten, Aufgabenkarten in zwei Spalten */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171e);--ink:light-dark(#22263a,#eceef5);--mut:light-dark(#5d6178,#a9adc2);--head:light-dark(#2448b8,#1d3274);--tom:light-dark(#d9402b,#ff7a64);--blue:light-dark(#2f5fd0,#8fb0ff);--blueInk:light-dark(#fff,#10131f);--paper2:light-dark(#f1f2f7,#262838);--card:light-dark(#fff,#1d1f28);--line:light-dark(#c9ccd8,#454a60);--good:light-dark(#1f8a4c,#5fd393);--bad:light-dark(#c0392b,#ff8a7a);--hint:light-dark(#fff4d6,#352f1d);--merk:light-dark(#eef3ff,#1e2640)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body.kpon{padding-bottom:310px}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+.ex{font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--head);color:#fff;padding:18px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(26px,4vw,40px)}
+header p{margin:2px 0 0;opacity:.92;font-size:15px}
+.hgrow{flex:1 1 260px}
+.hside{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.clock{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:15px;cursor:pointer;min-height:44px}
+.sw input{width:20px;height:20px;accent-color:#fff}
+</style>
+<header>
+  <svg width="110" height="62" viewBox="0 0 110 62" aria-hidden="true"><path d="M16 34C22 6 46 6 51 32" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 34C24 -6 82 -6 87 32" fill="none" stroke="#ffb3a6" stroke-width="3"/><text x="2" y="56" font-family="Nunito,sans-serif" font-weight="700" font-size="22" fill="#ffb3a6">−3</text><text x="34" y="56" font-family="Nunito,sans-serif" font-weight="700" font-size="22" fill="#fff">(</text><text x="45" y="56" font-family="Nunito,sans-serif" font-weight="700" font-size="22" fill="#fff">x</text><text x="62" y="56" font-family="Nunito,sans-serif" font-weight="700" font-size="22" fill="#fff">−</text><text x="80" y="56" font-family="Nunito,sans-serif" font-weight="700" font-size="22" fill="#fff">4</text><text x="94" y="56" font-family="Nunito,sans-serif" font-weight="700" font-size="22" fill="#fff">)</text></svg>
+  <div class="hgrow">
+    <h1>Klammern ausmultiplizieren</h1>
+    <p>mit negativen Zahlen · Mathematik · jede Aufgabe neu gewürfelt</p>
+  </div>
+  <div class="hside">
+    <span class="clock" id="clock">Zeit 00:00</span>
+    <label class="sw"><input type="checkbox" id="kpt"> Term-Tastatur</label>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:8px max(5vw,16px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tabs button{flex:none;min-height:44px;padding:6px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-weight:700;display:flex;gap:8px;align-items:center}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:var(--blueInk)}
+.tabs .bd{font-size:13px;font-weight:600;background:var(--paper2);color:var(--ink);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.tabs button.full .bd{background:var(--good);color:#fff}
+</style>
+<nav><div class="tabs" id="tabs" role="tablist"></div></nav>
+
+<style>
+main{padding:22px max(5vw,16px) 48px;max-width:1240px;margin:0 auto}
+.merk{background:var(--merk);border-left:6px solid var(--blue);border-radius:12px;padding:14px 18px;margin-bottom:10px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.merk>div{flex:1 1 320px}
+.merk h2{font-size:24px;margin-bottom:4px}
+.merk p{margin:4px 0}
+.merk svg{flex:none;max-width:100%;height:auto}
+.vz{display:grid;grid-template-columns:repeat(2,auto);gap:2px 18px;font-weight:700;margin-top:6px;width:max-content;max-width:100%}
+.rule{font-size:14px;color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px}
+.task{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.task.ok{border-color:var(--good)}.task.sol{border-color:#d9a400}
+.th{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.th b{font-family:"Baloo 2",sans-serif;font-size:20px}
+.st{font-size:14px;font-weight:700;color:var(--mut)}
+.ok .st{color:var(--good)}.sol .st{color:#b58900}
+.q{margin:0}
+.big{font-size:23px;font-weight:700}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:.3em;font-size:21px;font-weight:700}
+.tm{height:46px;font:700 20px Nunito,sans-serif;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 6px}
+.tm.sm{width:3.7em}
+.pg{display:inline-flex;align-items:center;gap:.25em;white-space:nowrap}.tm.wide{flex:1 1 220px;min-width:0;text-align:left;padding:0 12px}
+.tm:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.tm:disabled{opacity:1;background:var(--paper2)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;font-size:15px;white-space:nowrap}
+.row .chk{background:var(--blue);color:var(--blueInk)}
+.row button:disabled{border-color:var(--line);color:var(--mut);background:transparent;cursor:default}
+.fb{font-weight:600}.fb:empty{display:none}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}.fb.info{color:var(--mut)}
+.hint{background:var(--hint);border-radius:10px;padding:10px 14px}
+.hint b.k{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+.kim{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:21px;font-weight:700}
+.chip{min-height:44px;padding:4px 12px;border-radius:10px;border:2px dashed var(--line);background:var(--bg);color:var(--ink);font:700 21px Nunito,sans-serif}
+.chip.on{border:2px solid var(--tom);background:light-dark(#ffe3dd,#4a2620);color:var(--tom);text-decoration:line-through}
+.chip.none{font-size:15px;border-style:solid}
+.chip.none.on{border-color:var(--good);background:light-dark(#dff3e7,#1d3a2a);color:var(--good);text-decoration:none}
+.chip:disabled{cursor:default}
+.lbl{font-size:15px;color:var(--mut);font-weight:600}
+</style>
+<main id="main"></main>
+
+<style>
+#kp{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper2);border-top:2px solid var(--line);padding:10px max(3vw,10px) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+.kpg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:660px;margin:0 auto}
+.kpg button{min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 22px Nunito,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.kpg button:active{background:var(--merk)}
+.kpg .w{font-size:15px}
+.kpg .v{color:var(--blue)}
+.kpg .ok{background:var(--blue);border-color:var(--blue);color:var(--blueInk)}
+.kpg button[hidden]{display:none}
+</style>
+<div id="kp" hidden>
+  <div class="kpg">
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="+">+</button><button data-k="−">−</button><button data-k="del" class="w">⌫</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="²">x²</button><button data-k="(">(</button><button data-k=")">)</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="v" data-v="0"></button><button class="v" data-v="1"></button><button class="v" data-v="2"></button>
+    <button data-k="0">0</button><button data-k="back" class="w">◀ Feld</button><button data-k="fwd" class="w">Feld ▶</button><button data-k="clr" class="w">leeren</button><button data-k="close" class="w">zu</button><button data-k="ok" class="ok w">Prüfen</button>
+  </div>
+</div>
+
+<style>
+.cert{max-width:820px;margin:0 auto;background:var(--card);border:3px double var(--blue);border-radius:18px;padding:clamp(18px,4vw,40px);text-align:center}
+.cert h2{font-size:clamp(32px,5vw,48px);color:var(--blue)}
+.cert .nm{font:700 22px Nunito,sans-serif;text-align:center;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink);width:min(100%,420px);padding:6px;margin:10px 0}
+.award{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0}
+.award strong{font-family:"Baloo 2",sans-serif;font-size:28px}
+.cert table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;text-align:right}
+.cert th,.cert td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.cert th:first-child,.cert td:first-child{text-align:left}
+.cert tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.small{font-size:14px;color:var(--mut)}
+.pbtn{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--blue);color:var(--blueInk);font-weight:700;margin-top:8px}
+@media print{header,nav,#kp,.noprint,.pan:not(#pan-3){display:none!important}#pan-3{display:block!important}body{background:#fff;color:#000}}
+@media(max-width:600px){.cert table{font-size:13px}.ans,.kim,.big{font-size:19px}.kpg{gap:6px}.kpg button{min-height:48px;font-size:19px}.kpg .w{font-size:13px}}
+</style>
+
+<script>
+{
+/* ---------- Terme ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const VARS=['x','y','a','b','m','n','k','t','z','p','r','s'];
+const PAIRS=[['a','b'],['x','y'],['m','n'],['r','s'],['p','q'],['u','v']];
+const M=(c,k='')=>({c,k});
+const kv=k=>k.replace('^2','²');
+const mul=(A,B)=>M(A.c*B.c,A.k&&B.k?(A.k===B.k?A.k+'^2':A.k+B.k):A.k||B.k);
+const abs=m=>{const a=Math.abs(m.c);return m.k?(a===1?'':a)+kv(m.k):String(a)};
+const fmt=l=>l.length?l.map((m,i)=>i===0?(m.c<0?'−':'')+abs(m):(m.c<0?' − ':' + ')+abs(m)).join(''):'0';
+const fmtF=m=>m.c<0?`(−${abs(m)})`:abs(m);
+const order=k=>k===''?99:(k.endsWith('^2')?0:1);
+function simp(l){const mp=new Map();l.forEach(m=>mp.set(m.k,(mp.get(m.k)||0)+m.c));
+  return[...mp].filter(([k,c])=>c!==0).map(([k,c])=>M(c,k)).sort((a,b)=>order(a.k)-order(b.k)||a.k.localeCompare(b.k))}
+const expand=parts=>parts.flatMap(p=>p.T.map(t=>mul(p.A,t)));
+const prodStr=parts=>parts.map(p=>p.T.map(t=>`${fmtF(p.A)} · ${fmtF(t)}`).join(' + ')).join(' + ');
+function lead(A){if(A.k)return(A.c<0?'−':'')+abs(A);return A.c===-1?'−':A.c===1?'':(A.c<0?'−':'')+Math.abs(A.c)}
+function exprStr(parts){return parts.map((p,i)=>{const br='('+fmt(p.T)+')';
+  if(p.after)return br+' · '+fmtF(p.A);
+  let A=p.A,s='';if(i>0){s=A.c<0?' − ':' + ';A=M(Math.abs(A.c),A.k)}
+  const l=lead(A);return s+l+(l&&l!=='−'?' · ':'')+br}).join('')}
+function parse(s,one){s=s.replace(/[−–]/g,'-').replace(/\s/g,'').replace(/²/g,'^2');if(one)s=s.replace(/^\((.*)\)$/,'$1');
+  if(!s)return{err:'leer'};if(/[()]/.test(s))return{err:'klammer'};if(/[·*]/.test(s))return{err:'mal'};
+  const toks=s.match(/[+-]?[^+-]+/g);if(!toks||toks.join('')!==s)return{err:'form'};
+  const out=[];for(const t of toks){const m=t.match(/^([+-]?)(\d*)([a-z])?(\^2)?$/);if(!m||(!m[2]&&!m[3])||(m[4]&&!m[3]))return{err:'form'};
+    out.push(M((m[2]===''?1:+m[2])*(m[1]==='-'?-1:1),m[3]?m[3]+(m[4]||''):''))}
+  if(one&&out.length!==1)return{err:'one'};return{list:out}}
+const same=(a,b)=>{const x=simp(a),y=simp(b);return x.length===y.length&&x.every((m,i)=>m.k===y[i].k&&m.c===y[i].c)};
+const dup=l=>new Set(l.map(m=>m.k)).size<l.length||l.some(m=>m.c===0);
+const eqM=(a,b)=>a.c===b.c&&a.k===b.k;
+const ERR={leer:'Bitte etwas eintragen.',klammer:'Das Ergebnis soll keine Klammern mehr enthalten.',mal:'Schreibe ohne Malpunkt, z. B. −6x statt −6·x.',form:'Das kann ich nicht lesen. Schreibe z. B. −6x + 12.',one:'In jedes Feld gehört genau ein Faktor, z. B. −3 oder 2x.'};
+const nz=()=>R(2,9);
+const vNeg=()=>-nz();
+
+/* ---------- 1 In Produkte umwandeln ---------- */
+function prodT(parts,vars){const p=parts[0],res=simp(expand(parts));return{vars,
+  q:'Schreibe als Summe von Produkten. Trage jeden Faktor <b>mit Vorzeichen</b> ein.',
+  html:`<div class="big">${exprStr(parts)} =</div>`,
+  tpl:p.T.map(()=>'<span class="pg">( {s} ) · ( {s} )</span>').join('<span>+</span>'),
+  check:v=>{for(let i=0;i<p.T.length;i++){
+      const a=parse(v[2*i],1),b=parse(v[2*i+1],1);if(a.err||b.err)return{empty:!!(a.err==='leer'||b.err==='leer'),ok:false,msg:ERR[a.err||b.err]};
+      const f=[a.list[0],b.list[0]],A=p.A,T=p.T[i],neg=M(-T.c,T.k);
+      if((eqM(f[0],A)&&eqM(f[1],T))||(eqM(f[1],A)&&eqM(f[0],T)))continue;
+      if((eqM(f[0],A)&&eqM(f[1],neg))||(eqM(f[1],A)&&eqM(f[0],neg)))return{ok:false,msg:`Im ${i+1}. Produkt fehlt ein Vorzeichen: Das Rechenzeichen vor einem Glied gehört dazu, z. B. x − 4 = x + (−4).`};
+      if(!eqM(f[0],A)&&!eqM(f[1],A))return{ok:false,msg:`Im ${i+1}. Produkt fehlt der Faktor vor der Klammer – mit seinem Vorzeichen: ${fmtF(A)}.`};
+      if(eqM(mul(f[0],f[1]),mul(A,T)))return{ok:false,near:true,msg:`Das ${i+1}. Produkt hat den richtigen Wert. Schreibe aber genau den Faktor vor der Klammer und das Glied aus der Klammer.`};
+      return{ok:false,msg:`Das ${i+1}. Produkt stimmt nicht. Welches Glied steht an Stelle ${i+1} in der Klammer?`}}
+    return{ok:true,msg:`Richtig! Ausgerechnet: ${fmt(res)}`}},
+  h1:'Der Faktor vor der Klammer wird mit <b>jedem</b> Glied in der Klammer multipliziert. Das Rechenzeichen vor einem Glied gehört als Vorzeichen dazu: x − 4 = x + (−4).',
+  h2:`Faktor vor der Klammer: <span class="ex">${fmtF(p.A)}</span>. Glieder in der Klammer: ${p.T.map(t=>`<span class="ex">${fmtF(t)}</span>`).join(' und ')}.`,
+  sol:`<span class="ex">${exprStr(parts)} = ${prodStr(parts)} = ${fmt(res)}</span>`,
+  vals:p.T.flatMap(t=>[fmtF(p.A),fmtF(t)])}}
+function genProd(){const t=[],v=()=>pick(VARS);let x;
+  x=v();t.push(prodT([{A:M(vNeg()),T:[M(1,x),M(nz())]}],[x]));
+  x=v();t.push(prodT([{A:M(vNeg()),T:[M(1,x),M(-nz())]}],[x]));
+  x=v();t.push(prodT([{A:M(nz()),T:[M(R(2,6),x),M(-nz())]}],[x]));
+  x=v();t.push(prodT([{A:M(vNeg()),T:[M(R(2,6),x),M(-nz())],after:true}],[x]));
+  x=v();t.push(prodT([{A:M(-1),T:[M(1,x),M(-nz())]}],[x]));
+  const[a,b]=pick(PAIRS);t.push(prodT([{A:M(vNeg()),T:[M(R(2,5),a),M(-R(2,7),b)]}],[a,b]));
+  return t}
+
+/* ---------- 2 Ausmultiplizieren ---------- */
+function ausT(parts,vars){const P=expand(parts),res=simp(P),two=parts.length>1;
+  const alt=two?simp([...expand([parts[0]]),...parts[1].T.map((t,j)=>j===0?mul(parts[1].A,t):M(-mul(parts[1].A,t).c,t.k))]):null;
+  return{vars,q:two?'Multipliziere beide Klammern aus und fasse zusammen.':'Multipliziere aus. Schreibe das Ergebnis ohne Klammern.',
+  html:'',tpl:`<span>${exprStr(parts)} =</span> {w}`,
+  check:v=>{const r=parse(v[0]);if(r.err)return{empty:r.err==='leer',ok:false,msg:ERR[r.err]};const l=r.list;
+    if(same(l,res))return dup(l)?{ok:false,near:true,msg:'Der Wert stimmt – fasse gleichartige Glieder noch zusammen.'}:{ok:true,msg:'Richtig!'};
+    const s=simp(l);
+    if(alt&&same(l,alt))return{ok:false,msg:'Minus vor der zweiten Klammer: <b>jedes</b> Glied darin wechselt das Vorzeichen, nicht nur das erste.'};
+    if(s.length===res.length&&s.every((m,i)=>m.k===res[i].k&&Math.abs(m.c)===Math.abs(res[i].c)))return{ok:false,msg:'Die Zahlen stimmen, aber mindestens ein Vorzeichen ist falsch. Minus mal Minus ergibt Plus!'};
+    if(res.some(m=>m.k.endsWith('^2'))&&!s.some(m=>m.k.endsWith('^2')))return{ok:false,msg:'Denk daran: Variable mal gleiche Variable ergibt ein Quadrat, z. B. x · x = x².'};
+    if(!two&&s.length<res.length)return{ok:false,msg:'Es fehlt ein Glied. Hast du den Faktor mit <b>jedem</b> Glied der Klammer multipliziert?'};
+    return{ok:false,msg:'Leider falsch. Schreibe dir zuerst die Produkte auf.'}},
+  h1:two?'Löse jede Klammer einzeln auf. Ein Minus vor der Klammer gehört zum Faktor: Jedes Glied darin wechselt das Vorzeichen. Danach gleichartige Glieder zusammenfassen.':'Multipliziere den Faktor vor der Klammer mit jedem Glied. Gleiche Vorzeichen ergeben Plus, verschiedene Vorzeichen Minus. x · x = x².',
+  h2:`<span class="ex">${exprStr(parts)} = ${prodStr(parts)}</span>`,
+  sol:`<span class="ex">${exprStr(parts)} = ${prodStr(parts)}</span> <span class="ex">= ${fmt(P)}</span>${two?` <span class="ex">= ${fmt(res)}</span>`:''}`,
+  vals:[fmt(res)]}}
+function genAus(){const t=[],v=()=>pick(VARS);let x,g=0;
+  x=v();t.push(ausT([{A:M(vNeg()),T:[M(1,x),M(nz())]}],[x]));
+  x=v();t.push(ausT([{A:M(vNeg()),T:[M(R(2,6),x),M(-nz())]}],[x]));
+  x=v();t.push(ausT([{A:M(vNeg()),T:[M(-R(2,6),x),M(nz())],after:true}],[x]));
+  const[a,b]=pick(PAIRS);t.push(ausT([{A:M(-R(2,5)),T:[M(R(2,5),a),M(-R(2,6),b),M(nz())]}],[a,b]));
+  x=v();t.push(ausT([{A:M(-R(2,4),x),T:[M(R(2,5),x),M(-nz())]}],[x]));
+  x=v();while(g++<500){const p=R(2,6),q=R(2,6);if(p===q)continue;t.push(ausT([{A:M(p),T:[M(1,x),M(-nz())]},{A:M(-q),T:[M(1,x),M(nz())]}],[x]));break}
+  return t}
+
+/* ---------- 3 Fehler finden ---------- */
+const NAMES=['Kim','Ali','Lena','Jonas','Mia','Ben','Emre','Sofia'];
+function errT(parts,vars,wrongIdx,wrongTerms,why){const P=expand(parts),res=simp(P),shown=wrongTerms||P,ok=!wrongIdx.length,name=pick(NAMES),two=parts.length>1;
+  return{vars,fehler:true,wrong:wrongIdx,name,
+  q:`${name} hat die Klammer${two?'n':''} ausmultipliziert. Tippe die <b>falschen Glieder</b> an – oder „Alles richtig“. Schreibe dann die richtige Lösung${two?' (zusammengefasst)':''} auf.`,
+  html:`<div class="big">${exprStr(parts)}</div><div class="kim"><span class="lbl">${name}:</span> = ${shown.map((m,i)=>`<button class="chip" data-c="${i}">${i===0?fmt([m]):(m.c<0?'− ':'+ ')+abs(m)}</button>`).join('')}<button class="chip none" data-c="none">Alles richtig</button></div>`,
+  tpl:'<span class="lbl">Richtig:</span> = {w}',
+  check:(v,el)=>{const sel=[...el.querySelectorAll('.chip.on:not(.none)')].map(b=>+b.dataset.c),none=!!el.querySelector('.chip.none.on');
+    if(!sel.length&&!none)return{empty:true,msg:'Tippe die falschen Glieder an – oder „Alles richtig“.'};
+    if(ok){if(none)return{ok:true,msg:`Richtig – ${name} hat alles korrekt gerechnet.`};return{ok:false,msg:'Schau noch mal genau: Das markierte Glied ist richtig.'}}
+    if(none)return{ok:false,msg:'Hier steckt mindestens ein Fehler drin.'};
+    const W=new Set(wrongIdx);if(sel.some(i=>!W.has(i)))return{ok:false,msg:'Mindestens ein markiertes Glied ist richtig.'};
+    if(sel.length<W.size)return{ok:false,msg:'Gut – aber du hast noch nicht alle Fehler gefunden.'};
+    const r=parse(v[0]);if(r.err==='leer')return{empty:true,msg:'Fehler gefunden! Trage jetzt die richtige Lösung ein.'};if(r.err)return{ok:false,msg:ERR[r.err]};
+    if(same(r.list,res))return dup(r.list)?{ok:false,near:true,msg:'Der Wert stimmt – fasse gleichartige Glieder noch zusammen.'}:{ok:true,msg:'Richtig – Fehler gefunden und verbessert!'};
+    return{ok:false,msg:'Die Fehler hast du gefunden, aber deine Verbesserung stimmt noch nicht.'}},
+  h1:'Rechne die Aufgabe selbst und vergleiche Glied für Glied. Achte besonders auf die Vorzeichen, auf ein Minus vor der Klammer und auf x · x = x².',
+  h2:`Die Produkte lauten: <span class="ex">${prodStr(parts)}</span>. Vergleiche jedes Produkt mit ${name}s Glied an derselben Stelle.`,
+  sol:ok?`${name}s Lösung ist richtig: <span class="ex">${exprStr(parts)} = ${fmt(res)}</span>`:`Falsch: ${wrongIdx.map(i=>`<span class="ex">${fmt([shown[i]])}</span>`).join(', ')} – ${why}<br><span class="ex">${exprStr(parts)} = ${prodStr(parts)} = ${fmt(P)}</span>${two?` <span class="ex">= ${fmt(res)}</span>`:''}`,
+  vals:ok?[]:[fmt(res)],fill:el=>{el.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',ok?b.dataset.c==='none':b.dataset.c!=='none'&&wrongIdx.includes(+b.dataset.c)))}}}
+const flip=(l,i)=>l.map((m,j)=>j===i?M(-m.c,m.k):m);
+const ETYPES={
+ e1:()=>{const x=pick(VARS),p=[{A:M(vNeg()),T:[M(1,x),M(-nz())]}],P=expand(p);return[p,[x],[1],flip(P,1),'(−) · (−) ergibt Plus.']},
+ e2:()=>{const x=pick(VARS),c=nz(),p=[{A:M(vNeg()),T:[M(R(2,5),x),M(c)]}],P=expand(p);return[p,[x],[1],[P[0],M(c)],'das zweite Glied wurde nicht mit dem Faktor multipliziert.']},
+ e3:()=>{const[a,b]=pick(PAIRS),p=[{A:M(-1),T:[M(1,a),M(-R(2,6),b),M(nz())]}],P=expand(p);return[p,[a,b],[1,2],[P[0],M(-P[1].c,P[1].k),M(-P[2].c,P[2].k)],'bei einem Minus vor der Klammer wechselt <b>jedes</b> Glied das Vorzeichen.']},
+ e4:()=>{const x=pick(VARS),p=[{A:M(vNeg()),T:[M(R(2,5),x),M(-nz())]}],P=expand(p);return[p,[x],[0],flip(P,0),'(−) · (+) ergibt Minus.']},
+ e5:()=>{const x=pick(VARS),p=[{A:M(-R(2,4),x),T:[M(R(2,5),x),M(-nz())]}],P=expand(p);return[p,[x],[0],[M(P[0].c,x),P[1]],`${x} · ${x} = ${x}².`]},
+ e6:()=>{const x=pick(VARS);let pp,qq;do{pp=R(2,6);qq=R(2,6)}while(pp===qq);const p=[{A:M(pp),T:[M(1,x),M(-nz())]},{A:M(-qq),T:[M(1,x),M(nz())]}],P=expand(p);return[p,[x],[3],flip(P,3),'Minus vor der Klammer: auch das zweite Glied wechselt das Vorzeichen.']}};
+function genErr(){const keys=shuffle(Object.keys(ETYPES)),okKey=pick(['e1','e2','e4','e5']);
+  const t=keys.map(k=>{const[p,v,w,wt,why]=ETYPES[k]();return errT(p,v,w,wt,why)});
+  const[p,v]=ETYPES[okKey]();t.splice(R(1,t.length),0,errT(p,v,[],null,''));return t}
+
+const TOP=[
+ {name:'Produkte',gen:genProd,title:'In Produkte umwandeln',
+  merk:'<p><b>Distributivgesetz:</b> Der Faktor vor der Klammer wird mit <b>jedem</b> Glied in der Klammer multipliziert: <span class="ex">a · (b + c) = a · b + a · c</span>.</p><p>Das Rechenzeichen vor einem Glied gehört als Vorzeichen dazu: <span class="ex">x − 4 = x + (−4)</span>. Negative Faktoren stehen in Klammern. Steht nur ein Minus vor der Klammer, ist der Faktor <span class="ex">(−1)</span>.</p>',
+  pic:'<svg width="330" height="110" viewBox="0 0 330 110" role="img" aria-label="Bögen von −3 zu x und zu −4"><path d="M20 50C28 8 70 8 76 46" fill="none" stroke="var(--blue)" stroke-width="2.5"/><path d="M20 50C30 -8 110 -8 116 46" fill="none" stroke="var(--tom)" stroke-width="2.5"/><text x="4" y="76" font-family="Nunito,sans-serif" font-weight="700" font-size="26" fill="var(--ink)">−3</text><text x="40" y="76" font-family="Nunito,sans-serif" font-weight="700" font-size="26" fill="var(--ink)">·</text><text x="56" y="76" font-family="Nunito,sans-serif" font-weight="700" font-size="26" fill="var(--ink)">(</text><text x="68" y="76" font-family="Nunito,sans-serif" font-weight="700" font-size="26" fill="var(--ink)">x</text><text x="88" y="76" font-family="Nunito,sans-serif" font-weight="700" font-size="26" fill="var(--ink)">−</text><text x="108" y="76" font-family="Nunito,sans-serif" font-weight="700" font-size="26" fill="var(--ink)">4</text><text x="126" y="76" font-family="Nunito,sans-serif" font-weight="700" font-size="26" fill="var(--ink)">)</text><text x="4" y="104" font-family="Nunito,sans-serif" font-weight="700" font-size="17" fill="var(--ink)">= (−3) · x + (−3) · (−4)</text></svg>'},
+ {name:'Ausmultiplizieren',gen:genAus,title:'Ausmultiplizieren',
+  merk:'<p><b>Vorzeichenregeln</b> beim Multiplizieren:</p><div class="vz"><span>(+) · (+) = +</span><span>(−) · (−) = +</span><span>(+) · (−) = −</span><span>(−) · (+) = −</span></div><p>Steht nur ein Minus vor der Klammer, ist der Faktor −1: Jedes Glied wechselt sein Vorzeichen, <span class="ex">−(x − 4) = −x + 4</span>. Gleiche Variablen: <span class="ex">x · x = x²</span>.</p>',pic:''},
+ {name:'Fehler finden',gen:genErr,title:'Fehler finden',
+  merk:'<p>Typische Fehler: ein Vorzeichen vergessen, nur das erste Glied multipliziert, bei einem Minus vor der Klammer nur das erste Vorzeichen getauscht, <span class="ex">x · x = x²</span> vergessen.</p><p>Tippe die falschen Glieder an und schreibe die richtige Lösung auf. Manchmal ist auch alles richtig!</p>',pic:''}
+];
+/*DOM*/
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LOCK=30000,start=Date.now(),NT=TOP.length;
+const T=TOP.map(x=>x.gen()),S=T.map(a=>a.map(()=>({done:false,sol:false,wrong:0,t0:null,th1:null,th2:null})));
+let curTab=0,cur=null,useKp=matchMedia('(pointer:coarse)').matches;
+
+const INP={s:'<input class="tm sm" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Faktor">',w:'<input class="tm wide" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ergebnis">'};
+const taskHTML=(ti,i,t)=>`<article class="task" id="t${ti}-${i}" data-t="${ti}" data-i="${i}" data-vars="${t.vars.join(',')}">
+  <div class="th"><b>Aufgabe ${i+1}</b><span class="st"></span></div>
+  <p class="q">${t.q}</p>${t.html}
+  <div class="ans">${t.tpl.replace(/\{([sw])\}/g,(m,k)=>INP[k])}</div>
+  <div class="row"><button class="chk">Prüfen</button><button class="h1b"></button><button class="h2b"></button><button class="sb"></button></div>
+  <div class="fb" aria-live="polite"></div><div class="hints"></div></article>`;
+
+$('#tabs').innerHTML=TOP.map((x,ti)=>`<button role="tab" data-tab="${ti}" aria-selected="false">${x.name}<span class="bd" id="bd${ti}">0/${T[ti].length}</span></button>`).join('')+`<button role="tab" data-tab="${NT}" aria-selected="false">Urkunde</button>`;
+$('#main').innerHTML=TOP.map((x,ti)=>`<section class="pan" id="pan-${ti}" hidden>
+  <div class="merk"><div><h2>${x.title}</h2>${x.merk}</div>${x.pic}</div>
+  <p class="rule">Hilfe 1 gibt es nach 30 Sekunden, Hilfe 2 dann 30 Sekunden nach Hilfe 1, die Lösung 30 Sekunden nach Hilfe 2. ${ti===0?'Trage negative Faktoren mit Minus ein, z. B. −3 oder −4b.':'Schreibe Ergebnisse ohne Klammern, z. B. −6x + 12. Für x² tippe x und dann ² (oder x^2).'}</p>
+  <div class="grid">${T[ti].map((t,i)=>taskHTML(ti,i,t)).join('')}</div></section>`).join('')+`<section class="pan" id="pan-${NT}" hidden></section>`;
+
+const el=(ti,i)=>document.getElementById(`t${ti}-${i}`);
+function fb(e,msg,cls){const f=$('.fb',e);f.className='fb '+cls;f.innerHTML=msg}
+function addHint(e,k,html){const d=document.createElement('div');d.className='hint';d.innerHTML=`<b class="k">${k}</b>${html}`;$('.hints',e).appendChild(d)}
+function lockTask(e){$$('input,.chip',e).forEach(x=>x.disabled=true)}
+function status(ti,i){const s=S[ti][i],e=el(ti,i);e.classList.toggle('ok',s.done);e.classList.toggle('sol',s.sol);
+  $('.st',e).textContent=s.done?'✓ richtig':s.sol?'Lösung angesehen':s.wrong?`${s.wrong}× falsch`:'';
+  const d=S[ti].filter(x=>x.done).length;$('#bd'+ti).textContent=`${d}/${T[ti].length}`;$(`[data-tab="${ti}"]`).classList.toggle('full',d===T[ti].length)}
+function check(ti,i){const t=T[ti][i],s=S[ti][i],e=el(ti,i);if(s.done||s.sol)return;
+  const r=t.check($$('.tm',e).map(x=>x.value),e);
+  if(r.empty)return fb(e,r.msg,'info');
+  if(r.ok){s.done=true;lockTask(e);fb(e,r.msg,'good');if(cur&&e.contains(cur))cur.blur()}
+  else{if(!r.near)s.wrong++;fb(e,r.msg,r.near?'info':'bad')}
+  status(ti,i);locks(ti,i)}
+const rem=t=>Math.max(0,Math.ceil((t+LOCK-Date.now())/1000));
+function setB(b,label,st){if(st==='used'){b.disabled=true;b.textContent=label+' ✓'}else if(st==='off'){b.disabled=true;b.textContent=label}
+  else if(st===0){b.disabled=false;b.textContent=label}else{b.disabled=true;b.textContent=`${label} · ${st} s`}}
+function locks(ti,i){const s=S[ti][i],e=el(ti,i),fin=s.done||s.sol;if(!s.t0)return;
+  $('.chk',e).disabled=fin;
+  setB($('.h1b',e),'Hilfe 1',s.th1?'used':fin?'off':rem(s.t0));
+  setB($('.h2b',e),'Hilfe 2',s.th2?'used':fin||!s.th1?'off':rem(s.th1));
+  setB($('.sb',e),'Lösung',s.sol?'used':fin||!s.th2?'off':rem(s.th2))}
+function showTab(ti){curTab=ti;$$('.pan').forEach(p=>p.hidden=true);$('#pan-'+ti).hidden=false;
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==ti));
+  if(ti<NT)S[ti].forEach((s,i)=>{if(!s.t0)s.t0=Date.now();locks(ti,i)});else renderCert();
+  hideKp();scrollTo({top:0})}
+const fmtT=ms=>{const s=Math.floor(ms/1000);return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+setInterval(()=>{$('#clock').textContent='Zeit '+fmtT(Date.now()-start);if(curTab<NT)S[curTab].forEach((s,i)=>locks(curTab,i))},1000);
+
+/* ---------- Ereignisse ---------- */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(+b.dataset.tab)});
+$('#main').addEventListener('click',e=>{const tk=e.target.closest('.task');if(!tk)return;const ti=+tk.dataset.t,i=+tk.dataset.i,t=T[ti][i],s=S[ti][i];
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.classList.contains('chip')){if(b.classList.contains('none')){const on=!b.classList.contains('on');$$('.chip',tk).forEach(c=>c.classList.remove('on'));b.classList.toggle('on',on)}
+    else{b.classList.toggle('on');$('.chip.none',tk).classList.remove('on')}return}
+  if(b.classList.contains('chk'))check(ti,i);
+  else if(b.classList.contains('h1b')){s.th1=Date.now();addHint(tk,'Hilfe 1',t.h1)}
+  else if(b.classList.contains('h2b')){s.th2=Date.now();addHint(tk,'Hilfe 2',t.h2)}
+  else if(b.classList.contains('sb')){s.sol=true;addHint(tk,'Lösung',t.sol);
+    const ins=$$('.tm',tk);t.vals.forEach((v,k)=>{if(ins[k])ins[k].value=v});if(t.fill)t.fill(tk);
+    lockTask(tk);fb(tk,'Lösung angezeigt – schau dir den Rechenweg genau an.','info');status(ti,i)}
+  locks(ti,i)});
+const norm=v=>v.replace(/-/g,'−').replace(/\*/g,'·').replace(/\^2/g,'²').replace(/[A-Z]/g,c=>c.toLowerCase());
+document.addEventListener('input',e=>{if(e.target.matches('.tm')){const x=e.target,n=norm(x.value);if(n!==x.value)x.value=n}});
+document.addEventListener('keydown',e=>{const x=e.target;if(!x.matches||!x.matches('.tm'))return;
+  if(e.key==='Enter'){e.preventDefault();const tk=x.closest('.task');check(+tk.dataset.t,+tk.dataset.i)}});
+
+/* ---------- Term-Tastatur ---------- */
+const kp=$('#kp');
+function hideKp(){kp.hidden=true;document.body.classList.remove('kpon')}
+function showKp(){kp.hidden=false;document.body.classList.add('kpon')}
+function applyKp(){$$('.tm').forEach(x=>x.inputMode=useKp?'none':'text');$('#kpt').checked=useKp;if(!useKp)hideKp()}
+function setVars(vars){$$('.kpg .v').forEach((b,j)=>{const v=vars[j];b.hidden=!v;b.dataset.k=v||'';b.textContent=v||''})}
+$('#kpt').addEventListener('change',e=>{useKp=e.target.checked;applyKp();if(useKp&&cur&&document.activeElement===cur)showKp()});
+document.addEventListener('focusin',e=>{if(e.target.matches('.tm')){cur=e.target;setVars(cur.closest('.task').dataset.vars.split(','));if(useKp)showKp();
+  setTimeout(()=>cur&&cur.scrollIntoView({block:'center',behavior:'smooth'}),60)}});
+kp.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();key(b.dataset.k)});
+kp.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)key(b.dataset.k)});
+function key(k){if(!k)return;if(k==='close'){hideKp();if(cur)cur.blur();return}
+  if(!cur||cur.disabled)return;const tk=cur.closest('.task'),all=$$('.tm',tk);
+  if(k==='del')cur.value=cur.value.slice(0,-1);
+  else if(k==='clr')cur.value='';
+  else if(k==='fwd'||k==='back'){const j=all.indexOf(cur)+(k==='fwd'?1:-1);if(all[j])all[j].focus()}
+  else if(k==='ok')check(+tk.dataset.t,+tk.dataset.i);
+  else if(cur.value.length<40){const pad=(k==='+'||k==='−')&&cur.classList.contains('wide')&&cur.value!==''?' '+k+' ':k;cur.value=(cur.value+pad).replace(/\s+$/,k==='+'||k==='−'?' ':'')}}
+applyKp();
+
+/* ---------- Urkunde ---------- */
+const kranz=()=>{let s='';for(let i=0;i<9;i++){const deg=110+i*17;for(const sg of[1,-1]){const d=sg===1?deg:180-deg,a=d*Math.PI/180,x=60+40*Math.cos(a),y=58-40*Math.sin(a);
+  s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="10" ry="4.5" transform="rotate(${(-d+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i%2?'#5d7d2f':'#7a9c45'}"/>`}}return s};
+const AW={
+ pokal:`<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M36 18h48v28a24 24 0 0 1-48 0z" fill="#f4b400" stroke="#8a6300" stroke-width="3"/><path d="M36 26H22a14 14 0 0 0 16 24M84 26h14a14 14 0 0 1-16 24" fill="none" stroke="#8a6300" stroke-width="4"/><path d="M48 24v18" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/><rect x="54" y="70" width="12" height="16" fill="#d99a00"/><rect x="38" y="86" width="44" height="14" rx="3" fill="#8a6300"/></svg>`,
+ medaille:`<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 6l20 44 20-44" fill="none" stroke="#2f5fd0" stroke-width="13"/><circle cx="60" cy="76" r="32" fill="#c9d0d8" stroke="#7d8793" stroke-width="4"/><circle cx="60" cy="76" r="20" fill="none" stroke="#7d8793" stroke-width="3"/><path d="M48 64a18 18 0 0 1 10-6" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+ kranz:`<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">${kranz()}<path d="M46 104l14-8 14 8" fill="none" stroke="#d9402b" stroke-width="5" stroke-linecap="round"/></svg>`,
+ ananas:`<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 40L46 6l14 20 14-20z" fill="#4f8a3a"/><path d="M60 40L34 16l26 14 26-14z" fill="#6aa84f"/><ellipse cx="60" cy="76" rx="28" ry="38" fill="#f4b400" stroke="#a06a00" stroke-width="3"/><g stroke="#a06a00" stroke-width="2"><path d="M38 56l44 44M34 72l36 36M46 44l40 40M82 56l-44 44M86 72l-36 36M74 44l-40 40"/></g></svg>`};
+let pupil='';
+const dz=n=>String(n).replace('.',',');
+function renderCert(){let tot=0,pts=0,rows='',sw=0,sh=0,ss=0,sd=0;
+  TOP.forEach((x,ti)=>{const st=S[ti],d=st.filter(s=>s.done).length,h=st.reduce((a,s)=>a+(s.th1?1:0)+(s.th2?1:0),0),so=st.filter(s=>s.sol).length,w=st.reduce((a,s)=>a+s.wrong,0);
+    const p=st.reduce((a,s)=>a+(s.done?(s.th2?.5:1):0),0);tot+=st.length;pts+=p;sw+=w;sh+=h;ss+=so;sd+=d;
+    rows+=`<tr><td>${x.title}</td><td>${d} / ${st.length}</td><td>${w}</td><td>${h}</td><td>${so}</td><td>${dz(p)}</td></tr>`});
+  const pc=Math.round(pts/tot*100),lv=pc>=90?['pokal','Pokal','sehr gut']:pc>=75?['medaille','Medaille','gut']:pc>=50?['kranz','Olivenkranz','zufriedenstellend']:['ananas','Ananas','weiter üben!'];
+  $('#pan-'+NT).innerHTML=`<div class="cert"><h2>Urkunde</h2><p>Klammern ausmultiplizieren mit negativen Zahlen</p>
+   <input class="nm" id="nm" placeholder="Dein Name" aria-label="Name">
+   <div class="award">${AW[lv[0]]}<strong>${lv[1]} – ${lv[2]}</strong><span>${dz(pts)} von ${tot} Punkten (${pc} %) · Bearbeitungszeit ${fmtT(Date.now()-start)}</span></div>
+   <table><thead><tr><th>Thema</th><th>richtig</th><th>Fehlversuche</th><th>Hilfen</th><th>Lösungen</th><th>Punkte</th></tr></thead><tbody>${rows}</tbody>
+   <tfoot><tr><td>Gesamt</td><td>${sd} / ${tot}</td><td>${sw}</td><td>${sh}</td><td>${ss}</td><td>${dz(pts)}</td></tr></tfoot></table>
+   <p class="small">Richtig gelöste Aufgaben zählen 1 Punkt, mit Hilfe 2 einen halben Punkt, mit angesehener Lösung 0 Punkte. Pokal ab 90 %, Medaille ab 75 %, Olivenkranz ab 50 %.</p>
+   <p class="small">Erstellt am ${new Date().toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}</p>
+   <div class="noprint"><button class="pbtn" id="pr">Drucken / als PDF speichern</button>
+   <p class="small" id="prn">Drucken klappt, wenn die Seite in einem eigenen Browserfenster geöffnet ist. Sonst: Bildschirmfoto der Urkunde abgeben.</p></div></div>`;
+  const nm=$('#nm');nm.value=pupil;nm.addEventListener('input',()=>pupil=nm.value);
+  $('#pr').addEventListener('click',()=>{try{window.print()}catch(err){$('#prn').textContent='Drucken ist hier gesperrt – öffne die Seite in einem eigenen Browserfenster oder mache ein Bildschirmfoto.'}})}
+
+showTab(0);
+}
+</script>
+</body>
+</html>
