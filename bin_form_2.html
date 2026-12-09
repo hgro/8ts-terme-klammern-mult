@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die 2. binomische Formel</title>
+<meta name="claude:search" content="Interaktive Lernanwendung für Klasse 8 zum Einstieg in die zweite binomische Formel über einen Rechentrick. Schülerinnen und Schüler berechnen Quadratzahlen wie 39² oder 48² als (40 − 1)², indem sie von einem großen Quadrat zwei Streifen abziehen und das doppelt abgezogene Eckquadrat wieder addieren. Danach stellen sie den Term (a − b)² = a² − 2ab + b² auf und üben mit zufälligen Aufgaben. Gestaltet wie ein Heft auf Karopapier mit farbigen Flächenstücken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, wie ein gutes Mathe-Heft – ruhig, ermutigend
+   IDEA: eine Heftseite auf Karopapier: von einem großen Papierquadrat werden zwei Streifen abgeschnitten
+   PICTURE: großes Quadrat a, darin das blaue Restquadrat (a − b)², zwei orange Streifen, die sich im grünen Eckquadrat überlappen
+   COLOUR and TYPE: weißes Karopapier, Tinte dunkelblau; Rest blau, Streifen orange, Ecke grün; Lexend
+   LAYOUT: Titel, Schrittleiste 1–3, je Schritt Bild links und Aufgaben rechts, gestapelt unter 760px */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#12161d);--grid:light-dark(#e3e9f2,#1d2430);--ink:light-dark(#18233a,#e7ecf4);--soft:light-dark(#56627a,#9aa6ba);--card:light-dark(#ffffff,#181e28);--line:light-dark(#d5dceb,#2b3442);--blue:light-dark(#2f6fd6,#6aa1f5);--orange:light-dark(#e07a12,#f5a04a);--green:light-dark(#1f9468,#4cc996);--ok:light-dark(#1f8a5b,#5fd39c);--bad:light-dark(#c4372c,#ff7d70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 24px)}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px);max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;font-weight:600}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input[type=text]{min-height:44px;font-size:17px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);width:100%}
+.fb{min-height:1.6em;font-weight:600;margin-top:4px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.hint{color:var(--soft);font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:62ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.steps button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.steps button b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--grid);font-size:15px}
+.steps button[aria-current=true]{border-color:var(--blue)}.steps button[aria-current=true] b{background:var(--blue);color:#fff}
+.steps button.done b{background:var(--ok);color:#fff}
+</style>
+<header class="band" style="padding-bottom:0">
+  <h1>Die 2. binomische Formel</h1>
+  <p>Entdecke Schritt für Schritt, wie man das Quadrat einer Differenz (a − b)² geschickt berechnet.</p>
+  <nav class="steps" id="steps"></nav>
+</header>
+
+<style>
+.step{display:none}.step.on{display:block}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,28px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.stick{position:sticky;top:16px}@media(max-width:760px){.stick{position:static}}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}h3{font-size:18px;margin:20px 0 6px}
+.task{color:var(--soft);margin:0 0 12px}
+svg.sq{width:100%;height:auto;display:block}
+svg.sq rect{stroke:var(--ink);stroke-width:1.5}
+svg.sq text{fill:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--soft);margin:6px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.big{font-size:clamp(28px,4.5vw,40px);font-weight:700;margin:4px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.row input[type=text].n{width:96px;text-align:center}
+.pl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pl li{display:grid;grid-template-columns:16px minmax(0,1fr) 120px;gap:10px;align-items:center}
+.pl i{width:16px;height:16px;border-radius:4px}
+.pl input{text-align:center}
+.lock{opacity:.4;pointer-events:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}th{background:var(--grid)}
+.scroll{overflow-x:auto}
+textarea{width:100%;min-height:80px;border:1.5px solid var(--line);border-radius:8px;padding:8px;background:var(--card);font-size:16px}
+select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);padding:4px 8px;font-size:16px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.formel{border:2.5px solid var(--blue);border-radius:14px;padding:14px 18px;font-size:clamp(20px,3vw,26px);font-weight:700;margin-top:16px;background:var(--card)}
+</style>
+<main class="band">
+
+<section class="step" id="trick" data-title="Rechentrick entdecken">
+ <div class="split">
+  <div class="card stick"><svg class="sq" id="sq1" role="img" aria-label="Großes Quadrat mit zwei abgeschnittenen Streifen zur aktuellen Aufgabe"></svg>
+   <div class="legend"><span><i style="background:var(--blue);opacity:.5"></i>gesuchtes Quadrat</span><span><i style="background:var(--orange);opacity:.5"></i>Streifen</span><span><i style="background:var(--green);opacity:.6"></i>Eckquadrat (in beiden Streifen)</span></div>
+   <p class="note">Skizze nicht maßstabsgetreu: Die Streifen sind breiter gezeichnet.</p></div>
+  <div class="card">
+   <h2>1 · Quadratzahlen geschickt berechnen</h2>
+   <p class="task">Berechne ohne Taschenrechner. Starte beim nächsten vollen Zehner und schneide vom großen Quadrat ab, was zu viel ist.</p>
+   <div class="big" id="q1"></div>
+   <div id="b1">
+    <h3>a) Schreibe die Zahl als „voller Zehner minus Rest“</h3>
+    <div class="row"><span id="z0"></span> = <input type="text" class="n" id="za" inputmode="numeric" aria-label="voller Zehner"> − <input type="text" class="n" id="zb" inputmode="numeric" aria-label="Rest"><button class="btn" id="cz">Prüfen</button></div>
+    <div class="fb" id="fz"></div>
+   </div>
+   <div id="b2" class="lock">
+    <h3>b) Berechne die Teilflächen</h3>
+    <ul class="pl" id="pl"></ul>
+    <div class="row"><button class="btn" id="cp">Prüfen</button></div>
+    <div class="fb" id="fp"></div>
+   </div>
+   <div id="b3" class="lock">
+    <h3>c) Berechne die blaue Fläche</h3>
+    <p class="task" id="c0">Ziehe vom großen Quadrat beide Streifen ab. Schau genau auf die grüne Ecke!</p>
+    <div class="row"><span id="g0"></span> = <input type="text" id="gt" inputmode="numeric" style="width:140px;text-align:center" aria-label="Ergebnis"><button class="btn" id="cg">Prüfen</button></div>
+    <div class="fb" id="fg"></div>
+   </div>
+   <div class="row"><button class="btn main" id="nx1">Nächste Zahl</button></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:24px">
+  <h3 style="margin-top:0">Deine Rechnungen</h3>
+  <div class="scroll"><table><thead><tr><th>Zahl</th><th>Zerlegung</th><th>großes Quadrat</th><th>Streifen</th><th>Streifen</th><th>Eckquadrat</th><th>Ergebnis</th></tr></thead><tbody id="log"></tbody></table></div>
+  <div id="muster" hidden>
+   <h3>Erkennst du das Muster?</h3>
+   <div class="row">Wie oft ziehst du das Eckquadrat ab, wenn du beide Streifen abziehst? <select id="m1"><option value="">bitte wählen</option><option value="0">gar nicht</option><option value="1">einmal</option><option value="2">zweimal</option></select></div>
+   <div class="row">Deshalb muss ich das Eckquadrat am Ende <select id="m2"><option value="">…</option><option value="p">einmal addieren</option><option value="m">noch einmal abziehen</option><option value="n">weglassen</option></select></div>
+   <div class="row">Beide Streifen zusammen: <b>&nbsp;2 ·</b> <select id="m3"><option value="">…</option><option value="z">Zehner</option><option value="r">Rest</option><option value="zr">Zehner · Rest</option></select></div>
+   <div class="row"><button class="btn" id="cm">Prüfen</button></div><div class="fb" id="fm"></div>
+   <label class="chk" id="kwl" hidden><input type="checkbox" id="kw"> Kurzweg benutzen: nur noch drei Teilrechnungen</label>
+   <h3>Schreibe deine Entdeckung auf</h3>
+   <textarea id="note" placeholder="Zum Beispiel: Um 39² zu berechnen, rechne ich …"></textarea>
+  </div>
+ </div>
+</section>
+
+<section class="step" id="term" data-title="Term finden">
+ <div class="split">
+  <div class="card stick"><svg class="sq" id="sq2" role="img" aria-label="Quadrat mit Seitenlänge a, darin das Quadrat mit Seitenlänge a minus b"></svg>
+   <label class="chk"><input type="checkbox" id="bsp"> Zahlenbeispiel einblenden</label>
+   <p class="note" id="bspTxt"></p></div>
+  <div class="card">
+   <h2>2 · Vom Rechentrick zum Term</h2>
+   <p class="task">Jetzt ersetzt du die Zahlen durch Variablen: a steht für den vollen Zehner, b für den Rest. Für ² darfst du ^2 tippen, für · auch * oder nichts (2ab).</p>
+   <h3>a) Gib jede Teilfläche als Term an</h3>
+   <ul class="pl" id="pl2"></ul>
+   <div class="row"><button class="btn" id="cp2">Prüfen</button></div><div class="fb" id="fp2"></div>
+   <h3>b) Blaue Fläche über ihre Seitenlänge</h3>
+   <div class="row"><span>A =</span><input type="text" id="t1" style="flex:1" autocomplete="off"><button class="btn" data-chk="t1">Prüfen</button></div><div class="fb" id="f-t1"></div>
+   <h3>c) Großes Quadrat minus Streifen, plus Ecke</h3>
+   <div class="row"><span>A =</span><input type="text" id="t2" style="flex:1" autocomplete="off"><button class="btn" data-chk="t2">Prüfen</button></div><div class="fb" id="f-t2"></div>
+   <h3>d) Fasse zusammen</h3>
+   <div class="row"><span>A =</span><input type="text" id="t3" style="flex:1" autocomplete="off"><button class="btn" data-chk="t3">Prüfen</button></div><div class="fb" id="f-t3"></div>
+   <div class="formel" id="formel" hidden>(a − b)² = a² − 2ab + b²<div style="font-size:15px;font-weight:400;margin-top:4px">Das ist die <b>2. binomische Formel</b>. Dein Rechentrick: <span id="trickTxt"></span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="step" id="ueben" data-title="Term aufstellen üben">
+ <div class="split">
+  <div class="card stick"><svg class="sq" id="sq3" role="img" aria-label="Skizze zur Übungsaufgabe"></svg></div>
+  <div class="card">
+   <h2>3 · Terme mit der Formel aufstellen</h2>
+   <div class="row"><label for="lvl" style="font-weight:600">Stufe</label>
+    <select id="lvl"><option value="1">★ (x − 3)²</option><option value="2">★★ (2x − 3)²</option><option value="3">★★★ Gemischt und rückwärts</option></select></div>
+   <div class="big" id="ex" style="margin-top:14px"></div>
+   <div class="row"><input type="text" id="ans" style="flex:1;min-width:200px" autocomplete="off" aria-label="Deine Antwort"><button class="btn main" id="chkAns">Prüfen</button></div>
+   <div class="fb" id="f-ans" aria-live="polite"></div>
+   <div class="row"><button class="btn" id="hint">Tipp</button><button class="btn" id="sol">Lösung</button><button class="btn" id="next">Neue Aufgabe</button></div>
+   <p class="task" style="margin-top:14px;font-weight:600" id="sc"></p>
+  </div>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const de=n=>n.toLocaleString('de-DE');
+const num=s=>{const t=String(s).replace(/[\s.]/g,'').replace(',','.');return t===''?NaN:Number(t)};
+const done=new Set();
+function say(id,cls,msg){const el=$(id);el.className='fb '+cls;el.textContent=msg}
+
+/* ---------- Schritte ---------- */
+const secs=[...document.querySelectorAll('.step')];
+function drawSteps(cur){$('steps').innerHTML=secs.map((s,i)=>`<button data-go="${s.id}" aria-current="${s.id===cur}" class="${done.has(s.id)?'done':''}"><b>${done.has(s.id)?'✓':i+1}</b>${s.dataset.title}</button>`).join('')}
+function show(){const id=(location.hash||'#trick').slice(1);const cur=secs.some(s=>s.id===id)?id:'trick';secs.forEach(s=>s.classList.toggle('on',s.id===cur));drawSteps(cur)}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.go});
+addEventListener('hashchange',show);
+const finish=id=>{done.add(id);show()};
+
+/* ---------- Zeichnung: großes Quadrat a, Restquadrat a − b, zwei Streifen, Eckquadrat ---------- */
+function square(svg,o){
+ const S=320,x0=92,y0=86,r=o.r??.28,A=S*(1-r),B=S*r;
+ const tx=(t,x,y,w,h)=>{if(!t)return'';const ls=String(t).split('\n'),fs=Math.max(12,Math.min(20,Math.min(w,h)/(ls.length*2.2),w/(Math.max(...ls.map(l=>l.length))*0.62)));return`<text text-anchor="middle" font-size="${fs.toFixed(1)}">${ls.map((l,i)=>`<tspan x="${x+w/2}" y="${y+h/2+fs*(i-(ls.length-1)/2)+fs/3}">${l}</tspan>`).join('')}</text>`};
+ const d=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--soft)" stroke-width="1.2"/>`;
+ const hx=(y,xa,xb)=>d(xa,y,xb,y)+d(xa,y-6,xa,y+6)+d(xb,y-6,xb,y+6),vy=(x,ya,yb)=>d(x,ya,x,yb)+d(x-6,ya,x+6,ya)+d(x-6,yb,x+6,yb);
+ const lb=(x,y,t,c,anc='middle')=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="16" style="fill:${c}">${t??''}</text>`;
+ const vl=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="16" transform="rotate(-90 ${x} ${y})" style="fill:${c}">${t??''}</text>`;
+ const t=o.t||{},op=k=>o.hi&&!o.hi.includes(k)?.07:null;
+ svg.setAttribute('viewBox',`0 0 ${x0+S+20} ${y0+S+20}`);
+ svg.innerHTML=
+  `<rect x="${x0}" y="${y0}" width="${A}" height="${A}" fill="var(--blue)" fill-opacity="${op('t')??.3}"/>`+
+  `<rect x="${x0+A}" y="${y0}" width="${B}" height="${S}" fill="var(--orange)" fill-opacity="${op('r')??.3}"/>`+
+  `<rect x="${x0}" y="${y0+A}" width="${S}" height="${B}" fill="var(--orange)" fill-opacity="${op('u')??.3}"/>`+
+  `<rect x="${x0+A}" y="${y0+A}" width="${B}" height="${B}" fill="var(--green)" fill-opacity="${op('c')??.45}"/>`+
+  `<rect x="${x0}" y="${y0}" width="${S}" height="${S}" fill="none" style="stroke-width:2.5"/>`+
+  tx(t.t,x0,y0,A,A)+tx(t.r,x0+A,y0,B,A)+tx(t.u,x0,y0+A,A,B)+tx(t.c,x0+A,y0+A,B,B)+
+  hx(y0-18,x0,x0+A)+hx(y0-18,x0+A,x0+S)+hx(y0-52,x0,x0+S)+vy(x0-18,y0,y0+A)+vy(x0-18,y0+A,y0+S)+vy(x0-52,y0,y0+S)+
+  lb(x0+A/2,y0-26,o.d,'var(--blue)')+lb(x0+A+B/2,y0-26,o.b,'var(--orange)')+lb(x0+S/2,y0-60,o.a,'var(--ink)')+
+  vl(x0-26,y0+A/2,o.d,'var(--blue)')+vl(x0-26,y0+A+B/2,o.b,'var(--orange)')+vl(x0-60,y0+S/2,o.a,'var(--ink)')}
+
+/* ---------- 1 Rechentrick ---------- */
+const NUMS=[39,48,29,58,19,97,68,49,79,38,99,57];
+let k=0,n=39,ph=0,z=40,e=1,solved=[],kurz=false;
+function parts(){return kurz?[['g',`${z} · ${z}`,z*z],['s',`2 · ${z} · ${e}`,2*z*e],['c',`${e} · ${e}`,e*e]]:[['g',`${z} · ${z}`,z*z],['r',`${z} · ${e}`,z*e],['u',`${e} · ${z}`,e*z],['c',`${e} · ${e}`,e*e]]}
+const nm={g:'großes Quadrat',s:'beide Streifen',r:'Streifen rechts',u:'Streifen unten',c:'Eckquadrat'};
+const cc={g:'var(--ink)',s:'var(--orange)',r:'var(--orange)',u:'var(--orange)',c:'var(--green)'};
+function pic1(){
+ const t={t:'?',r:'',u:'',c:''};
+ if(ph>=1){t.r=ph>=2?`${de(z*e)}`:`${z} · ${e}`;t.u=ph>=2?`${de(z*e)}`:`${e} · ${z}`;t.c=ph>=2?`${e*e}`:`${e}²`}
+ if(ph>=3)t.t=`${n}²\n= ${de(n*n)}`;else if(ph>=2)t.t=`groß: ${de(z*z)}\n?`;
+ square($('sq1'),{a:ph>=1?z:'',d:n,b:ph>=1?e:'',r:Math.min(.34,Math.max(.22,e/z*3)),t})}
+function load(){
+ n=k<NUMS.length?NUMS[k]:10*(2+Math.floor(Math.random()*8))+5+Math.floor(Math.random()*5);
+ ph=0;z=Math.ceil(n/10)*10;e=z-n;
+ $('q1').textContent=`${n}² = ?`;$('z0').textContent=n;$('g0').textContent=`${n}²`;
+ ['za','zb','gt'].forEach(id=>$(id).value='');['fz','fp','fg'].forEach(id=>say(id,'',''));
+ $('b2').classList.add('lock');$('b3').classList.add('lock');$('pl').innerHTML='';pic1();$('za').focus({preventScroll:true})}
+function buildPL(){$('pl').innerHTML=parts().map(([id,txt])=>`<li><i style="background:${cc[id]};opacity:.55"></i><label for="p-${id}">${nm[id]}: ${txt} =</label><input type="text" id="p-${id}" inputmode="numeric"></li>`).join('')}
+$('cz').addEventListener('click',()=>{
+ const a=num($('za').value),b=num($('zb').value);
+ if(a-b!==n)return say('fz','bad',`${$('za').value||'?'} − ${$('zb').value||'?'} ergibt nicht ${n}.`);
+ if(a!==z||b!==e)return say('fz','hint',`Die Rechnung stimmt. Für den Trick nimmst du den nächsten vollen Zehner: ${n} = ${z} − ? .`);
+ say('fz','ok',`Richtig: Das große Quadrat hat die Seitenlänge ${z}. Davon schneidest du ${e} ab.`);ph=1;pic1();buildPL();$('b2').classList.remove('lock');$('pl').querySelector('input').focus({preventScroll:true})});
+$('cp').addEventListener('click',()=>{
+ let bad=0;parts().forEach(([id,,v])=>{const ok=num($('p-'+id).value)===v;$('p-'+id).style.borderColor=ok?'var(--ok)':'var(--bad)';if(!ok)bad++});
+ if(bad)return say('fp','bad',`${bad} Teilfläche${bad>1?'n stimmen':' stimmt'} noch nicht.`);
+ say('fp','ok','Alle Teilflächen stimmen!');ph=2;pic1();$('b3').classList.remove('lock');$('gt').focus({preventScroll:true})});
+$('cg').addEventListener('click',()=>{
+ const v=num($('gt').value);
+ if(v===z*z-2*z*e)return say('fg','hint',`Fast! ${de(z*z)} − ${de(z*e)} − ${de(z*e)} = ${de(v)}. Aber das grüne Eckquadrat steckt in beiden Streifen – du hast es zweimal abgezogen. Addiere es einmal wieder.`);
+ if(v===z*z-2*z*e-e*e)return say('fg','hint','Du hast das Eckquadrat noch einmal abgezogen. Es war aber schon zweimal weg – einmal muss es wieder dazu.');
+ if(v!==n*n)return say('fg','bad',`Rechne: großes Quadrat − Streifen − Streifen + Eckquadrat.`);
+ say('fg','ok',`Super! ${n}² = ${de(z*z)} − ${de(2*z*e)} + ${e*e} = ${de(n*n)}.`);
+ if(ph<3){ph=3;pic1();solved.push(n);$('log').insertAdjacentHTML('beforeend',`<tr><td>${n}²</td><td>${z} − ${e}</td><td>${de(z*z)}</td><td>${de(z*e)}</td><td>${de(z*e)}</td><td>${e*e}</td><td>${de(n*n)}</td></tr>`);if(solved.length>=3)$('muster').hidden=false}});
+$('nx1').addEventListener('click',()=>{k++;load()});
+[['za','cz'],['zb','cz'],['gt','cg']].forEach(([i,b])=>$(i).addEventListener('keydown',ev=>{if(ev.key==='Enter')$(b).click()}));
+$('pl').addEventListener('keydown',ev=>{if(ev.key==='Enter')$('cp').click()});
+$('cm').addEventListener('click',()=>{
+ const a=$('m1').value,b=$('m2').value,c=$('m3').value,ok=a==='2'&&b==='p'&&c==='zr';
+ say('fm',ok?'ok':'bad',ok?'Genau! Großes Quadrat − 2 · Zehner · Rest + Eckquadrat.':a!=='2'?'Das Eckquadrat gehört zum rechten und zum unteren Streifen.':b!=='p'?'Was zweimal abgezogen wurde, muss einmal wieder dazu.':'Ein Streifen hat die Seiten Zehner und Rest.');
+ if(ok){$('kwl').hidden=false;finish('trick')}});
+$('kw').addEventListener('change',ev=>{kurz=ev.target.checked;if(ph>=1){buildPL();say('fp','','')}});
+try{$('note').value=localStorage.getItem('binom2-note')||''}catch(err){}
+$('note').addEventListener('input',ev=>{try{localStorage.setItem('binom2-note',ev.target.value)}catch(err){}});
+
+/* ---------- Termparser ---------- */
+function tokens(src){
+ const s=src.replace(/[·×]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/:/g,'/').replace(/\s+/g,'');
+ if(!s)throw new Error('Bitte gib einen Term ein.');
+ const t=[];let i=0;
+ while(i<s.length){const c=s[i];
+  if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;t.push({k:'n',v:parseFloat(s.slice(i,j))});i=j;continue}
+  if(/[a-zA-Z]/.test(c)){t.push({k:'v',v:c.toLowerCase()});i++;continue}
+  if('+-*/^()'.includes(c)){t.push({k:c});i++;continue}
+  throw new Error(`Das Zeichen „${c}“ kenne ich nicht.`)}
+ const out=[];
+ t.forEach(x=>{const p=out.at(-1);if(p&&(p.k==='n'||p.k==='v'||p.k===')')&&(x.k==='v'||x.k==='('||(x.k==='n'&&p.k!=='n')))out.push({k:'*'});out.push(x)});
+ return out}
+function parse(src,vars){
+ const t=tokens(src);let p=0;const peek=()=>t[p],eat=q=>{if(t[p]&&t[p].k===q){p++;return true}return false};
+ const expr=()=>{let f=term();while(peek()&&(peek().k==='+'||peek().k==='-')){const o=t[p++].k,a=f,b=term();f=o==='+'?v=>a(v)+b(v):v=>a(v)-b(v)}return f};
+ const term=()=>{let f=pow();while(peek()&&(peek().k==='*'||peek().k==='/')){const o=t[p++].k,a=f,b=pow();f=o==='*'?v=>a(v)*b(v):v=>a(v)/b(v)}return f};
+ const pow=()=>{const a=unary();if(eat('^')){const b=pow();return v=>Math.pow(a(v),b(v))}return a};
+ const unary=()=>{if(eat('-')){const a=unary();return v=>-a(v)}if(eat('+'))return unary();return prim()};
+ const prim=()=>{const x=t[p++];if(!x)throw new Error('Der Term ist unvollständig.');
+  if(x.k==='n')return()=>x.v;
+  if(x.k==='v'){if(!vars.includes(x.v))throw new Error(`Hier gibt es keine Variable „${x.v}“. Nutze ${vars.join(' und ')}.`);return v=>v[x.v]}
+  if(x.k==='('){const f=expr();if(!eat(')'))throw new Error('Es fehlt eine schließende Klammer.');return f}
+  throw new Error('Der Term ist nicht vollständig.')};
+ const f=expr();if(p<t.length)throw new Error('Prüfe die Klammern und Rechenzeichen.');
+ let c=1,d=0,prev=null;t.forEach(x=>{if(x.k==='(')d++;if(x.k===')')d--;if(d===0&&(x.k==='+'||x.k==='-')&&prev&&['n','v',')'].includes(prev.k))c++;prev=x});
+ return{f,terms:c,paren:t.some(x=>x.k==='(')}}
+function same(f,g,vars){for(let i=0;i<7;i++){const v={};vars.forEach((w,j)=>v[w]=-3.3+i*1.37+j*2.11);const x=f(v),y=g(v);if(!isFinite(x)||Math.abs(x-y)>1e-6*Math.max(1,Math.abs(y)))return false}return true}
+
+
+
+/* ---------- 2 Term finden ---------- */
+const AB=['a','b'],ref=parse('(a-b)^2',AB).f;
+const P2=[['g','großes Quadrat','a*a','var(--ink)'],['r','Streifen rechts','a*b','var(--orange)'],['u','Streifen unten','a*b','var(--orange)'],['c','Eckquadrat','b*b','var(--green)']];
+$('pl2').innerHTML=P2.map(([id,name,,c])=>`<li><i style="background:${c};opacity:.55"></i><label for="q-${id}">${name} =</label><input type="text" id="q-${id}" autocomplete="off"></li>`).join('');
+const ok2=new Set();
+function pic2(){
+ const ex=solved.at(-1)||39,zz=Math.ceil(ex/10)*10,ee=zz-ex,b=$('bsp').checked;
+ const t={t:okT.has('t1')?'(a − b)²':'?',r:ok2.has('r')?'a · b':'?',u:ok2.has('u')?'a · b':'?',c:ok2.has('c')?'b²':'?'};
+ if(b){t.t+=`\n(${de(ex*ex)})`;t.r+=`\n(${de(zz*ee)})`;t.u+=`\n(${de(zz*ee)})`;t.c+=`\n(${ee*ee})`}
+ square($('sq2'),{a:b?`a = ${zz}`:'a',d:b?`a − b = ${ex}`:'a − b',b:b?`b = ${ee}`:'b',r:.28,t});
+ $('bspTxt').textContent=b?`Beispiel ${ex}² = (${zz} − ${ee})²: Die Zahlen in Klammern sind die Flächen.`:'';
+ $('trickTxt').textContent=`${ex}² = ${zz}² − 2 · ${zz} · ${ee} + ${ee}² = ${de(zz*zz)} − ${de(2*zz*ee)} + ${ee*ee} = ${de(ex*ex)}`}
+$('bsp').addEventListener('change',pic2);
+$('cp2').addEventListener('click',()=>{
+ let bad=0;P2.forEach(([id,,s])=>{let ok=false;try{ok=same(parse($('q-'+id).value,AB).f,parse(s,AB).f,AB)}catch(err){}$('q-'+id).style.borderColor=ok?'var(--ok)':'var(--bad)';ok?ok2.add(id):(ok2.delete(id),bad++)});
+ pic2();say('fp2',bad?'bad':'ok',bad?`${bad} Term${bad>1?'e stimmen':' stimmt'} noch nicht. Fläche = Länge · Breite, die Seiten stehen am Rand.`:'Alle vier Teilflächen stimmen!')});
+const okT=new Set();
+const rules={
+ t1:r=>!r.paren?'Der Wert stimmt, aber schreibe die blaue Fläche über ihre Seitenlänge: Seitenlänge mal Seitenlänge.':null,
+ t2:r=>r.paren?'Schreibe ohne Klammern: großes Quadrat, beide Streifen und das Eckquadrat einzeln.':r.terms!==4?`Dein Term hat ${r.terms} Summanden. Es sind aber vier Teile: großes Quadrat, zwei Streifen, Eckquadrat.`:null,
+ t3:r=>r.paren?'Schreibe ohne Klammern.':r.terms!==3?'Fasse die beiden Streifen zu einem Glied zusammen.':null};
+const praise={t1:'Richtig! Die blaue Seitenlänge ist a − b, also A = (a − b)².',t2:'Richtig! a² − ab − ab + b²: zwei Streifen weg, die Ecke einmal zurück.',t3:'Super! Das ist die 2. binomische Formel.'};
+function check(id){
+ try{const r=parse($(id).value,AB);
+  if(!same(r.f,ref,AB)){const plus=parse('a^2-2*a*b-b^2',AB).f,pp=parse('a^2-b^2',AB).f;
+   return say('f-'+id,'bad',same(r.f,plus,AB)?'Vorzeichen beim Eckquadrat prüfen: Es wurde zweimal abgezogen, also kommt es einmal wieder dazu (+ b²).':same(r.f,pp,AB)?'Du hast die Streifen vergessen! Nur a² − b² ist zu wenig abgezogen.':'Das ist nicht die blaue Fläche. Teste mit a = 40 und b = 1: Es muss 1521 herauskommen.')}
+  const m=rules[id](r);if(m)return say('f-'+id,'hint',m);
+  say('f-'+id,'ok',praise[id]);okT.add(id);pic2();
+  if(okT.has('t3'))$('formel').hidden=false;
+  if(['t1','t2','t3'].every(x=>okT.has(x)))finish('term');
+ }catch(err){say('f-'+id,'bad',err.message)}}
+document.querySelectorAll('[data-chk]').forEach(bt=>bt.addEventListener('click',()=>check(bt.dataset.chk)));
+['t1','t2','t3'].forEach(id=>$(id).addEventListener('keydown',ev=>{if(ev.key==='Enter')check(id)}));
+$('pl2').addEventListener('keydown',ev=>{if(ev.key==='Enter')$('cp2').click()});
+
+/* ---------- 3 Üben ---------- */
+const R=(m,q)=>m+Math.floor(Math.random()*(q-m+1)),V=()=>['x','y','z','m','n','t'].at(R(0,5));
+const co=(c,v)=>(c===1?'':c)+v;
+let task=null,score={r:0,f:0},hintLvl=0;
+function make(){
+ const L=+$('lvl').value,v=V();let s;
+ if(L===1||(L===3&&Math.random()<.2)){const q=R(1,12);s={fa:v,fb:String(q),vars:[v],ref:`(${v}-${q})^2`,aa:`${v}²`,ab:`${q}${v}`,bb:`${q*q}`,res:`${v}² − ${2*q}${v} + ${q*q}`,mode:'exp'}}
+ else if(L===2||Math.random()<.35){const c=R(2,5),q=R(1,9);s={fa:co(c,v),fb:String(q),vars:[v],ref:`(${c}*${v}-${q})^2`,aa:`${c*c}${v}²`,ab:`${c*q}${v}`,bb:`${q*q}`,res:`${c*c}${v}² − ${2*c*q}${v} + ${q*q}`,mode:'exp'}}
+ else if(Math.random()<.5){const w=v==='x'?'y':'x',c=R(1,4),m=R(2,4);s={fa:co(c,v),fb:co(m,w),vars:[v,w],ref:`(${c}*${v}-${m}*${w})^2`,aa:`${c*c===1?'':c*c}${v}²`,ab:`${c*m}${v}${w}`,bb:`${m*m}${w}²`,res:`${c*c===1?'':c*c}${v}² − ${2*c*m}${v}${w} + ${m*m}${w}²`,mode:'exp'}}
+ else{const q=R(2,11);s={fa:v,fb:String(q),vars:[v],ref:`(${v}-${q})^2`,aa:`${v}²`,ab:`${q}${v}`,bb:`${q*q}`,res:`(${v} − ${q})²`,mode:'back',back:`${v}² − ${2*q}${v} + ${q*q}`}}
+ s.show=s.mode==='back'?`${s.back} = ( … )²`:`(${s.fa} − ${s.fb})²`;
+ task=s;hintLvl=0;$('ex').textContent=s.show;$('ans').value='';say('f-ans','','');
+ $('ans').placeholder=s.mode==='back'?'Was steht in der Klammer?':'Ausmultiplizierter Term';pic3()}
+function pic3(){const s=task,sh=hintLvl>=1,back=s.mode==='back';
+ const t={t:hintLvl>=2?`(${s.fa} − ${s.fb})²`:'?',r:sh?s.ab:'?',u:sh?s.ab:'?',c:sh?s.bb:'?'};
+ square($('sq3'),{a:back&&hintLvl<2?'?':s.fa,d:back&&hintLvl<2?'?':`${s.fa} − ${s.fb}`,b:back&&hintLvl<2?'?':s.fb,r:.3,t})}
+function judge(){
+ const t=task,val=$('ans').value;let ok=false,msg='';
+ try{const r=parse(val,t.vars),g=parse(t.ref,t.vars).f;
+  if(t.mode==='back')ok=same(v=>r.f(v)**2,g,t.vars)||same(r.f,g,t.vars);
+  else{ok=same(r.f,g,t.vars);
+   if(!ok){const w=parse(t.ref.replace('-','+'),t.vars).f;if(same(r.f,w,t.vars))msg='Achtung Vorzeichen: Bei der 2. binomischen Formel steht vor dem doppelten Produkt ein Minus.'}
+   if(ok&&(r.paren||r.terms!==3)){ok=false;msg='Der Wert stimmt, aber schreibe zusammengefasst mit drei Gliedern.'}}
+ }catch(err){return say('f-ans','bad',err.message)}
+ if(ok){score.r++;hintLvl=2;pic3();say('f-ans','ok','Richtig! Weiter mit „Neue Aufgabe“.');if(score.r>=5)finish('ueben')}
+ else{score.f++;say('f-ans',msg?'hint':'bad',msg||'Noch nicht richtig. Hol dir einen Tipp.')}
+ $('sc').textContent=`Richtig: ${score.r} · Noch nicht: ${score.f}`}
+$('chkAns').addEventListener('click',judge);$('ans').addEventListener('keydown',ev=>{if(ev.key==='Enter')judge()});
+$('next').addEventListener('click',make);$('lvl').addEventListener('change',make);
+$('hint').addEventListener('click',()=>{hintLvl=Math.max(hintLvl,1);pic3();
+ say('f-ans','hint',task.mode==='back'?`Tipp: Das große Quadrat ist ${task.aa}, das Eckquadrat ist ${task.bb}. Welche Seitenlängen haben sie?`:`Tipp: a = ${task.fa}, b = ${task.fb}. Rechne a² − 2ab + b². Die Teilflächen stehen im Bild.`)});
+$('sol').addEventListener('click',()=>{hintLvl=2;pic3();say('f-ans','hint','Lösung: '+task.res)});
+
+load();pic2();make();show();$('sc').textContent='Richtig: 0 · Noch nicht: 0';
+}
+</script>
+</body>
+</html>
