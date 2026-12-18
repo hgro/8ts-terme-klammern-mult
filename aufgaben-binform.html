@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Binomische Formeln üben</title>
+<meta name="claude:search" content="Interaktives Aufgabenblatt für Klasse 8 zur 1. und 2. binomischen Formel mit einem Tab pro Aufgabe. Schülerinnen und Schüler geben Terme ein, klicken Flächen an, nutzen gestufte Hilfen und bekommen am Ende eine Urkunde mit Punkten. Blauer Kopf auf kariertem Papier. Auch: Übungsblatt, Arbeitsblatt, Mathe-Training.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a26);--grid:light-dark(#dbe7f3,#1a2838);--card:light-dark(#fff,#16222f);--ink:light-dark(#14202c,#e8eff6);--dim:light-dark(#4d5d6d,#a9b8c7);--line:light-dark(#b4c4d4,#3a4d61);--blue:light-dark(#1f4e79,#8fc0ee);--band:light-dark(#1f4e79,#163a5c);--soft:light-dark(#e8f0f8,#20344a);--red:light-dark(#c0262e,#ff8f8f);--redbg:light-dark(#fdeaea,#42222a);--ok:light-dark(#14713b,#7fdca3);--okbg:light-dark(#e4f5ea,#17382a);--on:light-dark(#fff,#0d1824)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.5 Carlito,Calibri,"Segoe UI",system-ui,sans-serif;overflow-x:clip;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 15px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer}
+button:disabled{cursor:default;color:var(--dim);background:var(--soft);border-style:dashed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.go{background:var(--blue);color:var(--on);border-color:var(--blue);font-weight:700}
+h1,h2,h3,p{margin:0}h2{font-size:27px;line-height:1.15;text-wrap:balance}
+.w{max-width:980px;margin:auto;padding-inline:16px}.m{white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding:20px 0 16px}
+header h1{font-size:34px;line-height:1.08}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top label{display:block;font-size:15px}.top input{display:block;width:230px;max-width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:6px;background:#fff;color:#14202c}
+.st{display:flex;gap:22px;font-size:15px}.st b{display:block;font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums}
+.fo{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:14px;font-size:19px}
+details.r{margin-top:8px;font-size:16px}details.r summary{cursor:pointer;min-height:32px;padding-top:4px}details.r ul{margin:4px 0 0;padding-left:20px;max-width:70ch}
+nav{background:var(--soft);border-bottom:1px solid var(--line)}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;padding-block:10px}
+#tabs button{padding:4px 12px;font-size:16px;display:flex;gap:7px;align-items:center}
+#tabs [aria-selected=true]{background:var(--blue);color:var(--on);border-color:var(--blue);font-weight:700}
+#tabs i{font-style:normal;font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#tabs{flex-wrap:nowrap;overflow-x:auto}#tabs button{flex:none}header h1{font-size:28px}.fo{font-size:17px}.st{gap:16px}}
+</style>
+<header><div class="w">
+<div class="top"><h1>Binomische Formeln üben</h1>
+<label>Dein Name<input id="name" autocomplete="off" maxlength="60"></label>
+<div class="st"><span>Zeit<b id="time">00:00</b></span><span>Punkte<b id="pts">0</b></span></div></div>
+<div class="fo"><span><b>1.</b> <span class="m">(a + b)² = a² + 2ab + b²</span></span><span><b>2.</b> <span class="m">(a − b)² = a² − 2ab + b²</span></span></div>
+<details class="r"><summary>So funktioniert das Blatt</summary><ul>
+<li>Jede richtige Teilaufgabe gibt 1 Punkt. Du darfst beliebig oft prüfen.</li>
+<li>Hilfe 1 gibt es 30 Sekunden nach dem Öffnen der Aufgabe, Hilfe 2 und die Lösung jeweils 30 Sekunden nach der Hilfe davor.</li>
+<li>Jede Hilfe kostet ¼ Punkt. Wenn du die Lösung ansiehst, gibt es für die Teilaufgabe keinen Punkt.</li>
+<li>Hochzahlen tippst du mit ^ (x^2) oder über die Tasten unter dem Eingabefeld.</li>
+<li>Deine Eingaben bleiben nur in diesem Browser gespeichert.</li></ul></details>
+</div></header>
+<nav><div class="w" id="tabs" role="tablist" aria-label="Aufgaben"></div></nav>
+<style>
+main{padding-block:24px 60px}
+.in{margin:8px 0 18px;max-width:68ch}.teil{color:var(--blue);font-weight:700}
+.hd,.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:14px}
+.q{max-width:70ch}.q b.n{color:var(--blue);margin-right:4px}
+.fs{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:12px;align-items:end}
+.f{display:block;font-size:15px;color:var(--dim)}.f span{display:block}
+.f input,.cell input{display:block;min-height:44px;padding:5px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:19px;max-width:100%}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important}.no{border-color:var(--red)!important;background:var(--redbg)!important}
+.ch{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}.ch button{text-align:left}.ch p{flex-basis:100%;font-size:15px;color:var(--dim)}
+.ch [aria-pressed=true]{border-color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px var(--blue);font-weight:700}
+.note{flex-basis:100%;font-size:15px;color:var(--dim)}.note textarea{display:block;width:100%;min-height:64px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:17px}
+.keys{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.keys button{min-width:44px;padding:4px 10px;font-size:18px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fb{margin-top:10px;font-weight:700}.fb.g{color:var(--ok)}.fb.b{color:var(--red)}
+.hint,.sol{margin-top:10px;padding:9px 13px;border-radius:6px;background:var(--soft);max-width:75ch}.sol{background:var(--okbg)}
+.pic{display:grid;grid-template:26px 2.1fr 1fr/34px 2.1fr 1fr;width:min(100%,370px);height:350px;margin-top:12px;font-size:19px}
+.pic>span{display:grid;place-items:center;color:var(--blue);font-weight:700}
+.cell{border:1.5px solid var(--blue);display:grid;place-items:center;border-radius:0;padding:5px;min-height:0;background:var(--soft)}
+.cell:nth-of-type(even){background:var(--card)}.cell input{width:100%;text-align:center}
+button.cell[aria-pressed=true]{background:var(--blue);color:var(--on);font-weight:700}
+svg{display:block;max-width:100%}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 26px}.lab label{display:block}.lab input{width:100%;min-height:36px;accent-color:var(--blue)}
+.lab dl{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin:0}.lab dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.nx{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.cert{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}.cert strong{font-size:40px;line-height:1.1;display:block}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.ans{margin:0;padding:0;list-style:none;font-size:16px}.ans li{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+@media(max-width:520px){.cert{grid-template-columns:90px 1fr}.cert strong{font-size:29px}th,td{padding:6px 3px;font-size:15px}.hd,.it{padding:14px 13px}}
+@media print{:root,:root[data-theme]{color-scheme:light}header,nav,.np{display:none!important}body{background:#fff;font-size:11pt}main{padding:0}.w{max-width:none;padding:0}.hd{border:0;padding:0 0 10px}.ans li,tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<main class="w" id="main"></main>
+<script>{
+// ---------- Aufgaben ----------
+// Feldarten: t = Term/Zahl, c = Auswahl, p = Flächen anklicken, n = Begründung (ohne Punkte)
+const T=(l,c,w=150)=>({k:'t',l,c,w}), C=(l,o,a)=>({k:'c',l,o,a}), N=l=>({k:'n',l});
+const sum=p=>({p,form:'sum'}), sq=p=>({p,form:'sq'}), is=p=>({p}), num=n=>({n});
+const kopf=(n,a,z,b)=>({id:'1-'+n,q:'Berechne `'+n+'²`.',f:[T('Zerlegung',v=>zer(v,n),170),T('Rechnung mit der Formel',(v,all)=>rech(v,all[0],n),220),T('Ergebnis',num(n*n),120)],
+ h:['Welche glatte Zahl (Zehner oder Hunderter) liegt ganz nah bei '+n+'? Schreibe '+n+' als Summe oder Differenz mit dieser Zahl.','Zerlegung: `('+a+' '+z+' '+b+')²`. Berechne jetzt `'+a+'²`, dann `2 · '+a+' · '+b+'` und `'+b+'²`.'],
+ s:'`('+a+' '+z+' '+b+')² = '+a*a+' '+z+' '+2*a*b+' + '+b*b+' = '+n*n+'`'});
+const quad=(id,t,a,z,b,h)=>({id:'5-'+id,q:'`'+t+'`',f:[T('a',(v,x)=>ab(x,t),100),T('b',(v,x)=>ab(x,t),100),T('Quadrat',sq(t),190)],h:['Das erste und das letzte Glied sind Quadrate. Was wurde dort jeweils quadriert? '+h,'`a = '+a+'` und `b = '+b+'`. Prüfe: Ist `2ab` das mittlere Glied? Achte auf das Vorzeichen.'],s:'`a = '+a+'`, `b = '+b+'`, also `('+a+' '+z+' '+b+')²`'});
+const pass=(id,t,j,s,h)=>({id:'6-'+id,q:'`'+t+'`',f:[C('Entscheide:',['passt','passt nicht'],j?0:1),T('Quadrat oder geänderter Term',v=>j?chk(v,sq(t)):fix(v,t),250)],h:['Bestimme a und b aus den beiden Quadraten. Berechne dann `2ab` und vergleiche mit dem mittleren Glied. Wie muss das Vorzeichen des letzten Glieds sein?',h],s});
+const err=(id,t,o,a,r,h,s)=>({id:'8-'+id,q:'`'+t+'`',f:[C('Was ist falsch?',o,a),T('Richtiges Ergebnis',sum(r),220)],h:['Schreibe die Klammer zweimal nebeneinander und multipliziere aus. Vergleiche Glied für Glied.',h],s});
+const imn=(id,t,a,h1,h2,s)=>({id:'10-'+id,q:t,f:[C('Die Aussage stimmt …',['immer','manchmal','nie'],a),N('Begründe mit einer Rechnung oder mit Beispielen:')],h:[h1,h2],s});
+const A=[
+{t:'Quadratzahlen im Kopf',s:'Kopfrechnen',teil:'A',i:'Mit den binomischen Formeln kannst du große Quadratzahlen ohne Taschenrechner berechnen.<br><b>Beispiel:</b> `31² = (30 + 1)² = 900 + 60 + 1 = 961`',
+ x:[kopf(52,50,'+',2),kopf(49,50,'−',1),kopf(103,100,'+',3),kopf(98,100,'−',2)]},
+{t:'Das Schulbeet',s:'Schulbeet',teil:'A',i:'Ein quadratisches Beet im Schulgarten hat die Seitenlänge x (in m). Beide Seiten werden um 3 m verlängert, sodass wieder ein Quadrat entsteht.',
+ x:[{id:'2-a',q:'Beschrifte die vier Teilflächen mit ihrem Flächeninhalt.',pic:['x','3'],f:[T('Fläche oben links',is('x^2')),T('Fläche oben rechts',is('3x')),T('Fläche unten links',is('3x')),T('Fläche unten rechts',is('9'))],h:['Flächeninhalt = Länge · Breite. Lies beide Seitenlängen am Rand ab.','Das alte Beet oben links hat den Flächeninhalt `x · x = x²`. Rechts daneben liegt ein Rechteck mit den Seiten `x` und `3`.'],s:'Oben `x²` und `3x`, unten `3x` und `9`.'},
+ {id:'2-b',q:'Gib den Flächeninhalt des neuen Beetes als Produkt und als Summe an.',f:[T('als Produkt (Quadrat)',sq('(x+3)^2'),180),T('als Summe',sum('(x+3)^2'),200)],h:['Wie lang ist eine Seite des neuen Beetes? Für die Summe addierst du alle vier Teilflächen.','Die neue Seite ist `x + 3` lang. Die beiden Rechtecke ergeben zusammen `3x + 3x`.'],s:'`(x + 3)² = x² + 6x + 9`'},
+ {id:'2-c',q:'Gib einen Term dafür an, um wie viele Quadratmeter das Beet größer geworden ist.',f:[T('Zuwachs in m²',sum('6x+9'),180)],h:['Vergleiche das neue Beet mit dem alten. Welche Teilflächen sind dazugekommen?','Rechne: neue Fläche minus alte Fläche, also `x² + 6x + 9 − x²`.'],s:'`x² + 6x + 9 − x² = 6x + 9`'},
+ {id:'2-d',q:'Das Beet ist um 51 m² größer geworden. Berechne die ursprüngliche Seitenlänge.',f:[T('x (in m)',num(7),120)],h:['Dein Term aus c) muss 51 ergeben. Stelle eine Gleichung auf.','`6x + 9 = 51`. Subtrahiere zuerst 9 auf beiden Seiten.'],s:'`6x + 9 = 51`, also `6x = 42` und `x = 7`. Das Beet war 7 m lang.'}]},
+{t:'Der abgeschnittene Karton',s:'Karton',teil:'A',i:'Von einem quadratischen Karton mit der Seitenlänge a (in cm, a &gt; 4) wird am rechten und am unteren Rand jeweils ein 4 cm breiter Streifen abgeschnitten. Übrig bleibt ein kleineres Quadrat.',
+ x:[{id:'3-a',q:'Stelle einen Term für den Flächeninhalt des übrigen Quadrats auf und multipliziere ihn aus.',f:[T('als Quadrat',sq('(a-4)^2'),180),T('ausmultipliziert',sum('(a-4)^2'),200)],h:['Wie lang ist eine Seite des übrigen Quadrats, wenn 4 cm fehlen?','Die Seite ist `a − 4` lang. Nutze die 2. binomische Formel mit `b = 4`.'],s:'`(a − 4)² = a² − 8a + 16`'},
+ {id:'3-b',q:'Lena sagt: „Es fallen zwei Streifen mit je `4 · a` weg. Also bleibt `a² − 8a` übrig.“ Klicke die Fläche an, die Lena doppelt abgezogen hat, und gib ihren Flächeninhalt an. Der ganze Karton hat die Seitenlänge `a`.',pic:['','4'],f:[{k:'p',a:[3]},T('Flächeninhalt in cm²',num(16),120),N('Erkläre Lena in einem Satz, was sie übersehen hat:')],h:['Ein Streifen mit `4 · a` geht über die ganze Seitenlänge. Wo treffen sich der rechte und der untere Streifen?','Beide Streifen enthalten die Ecke unten rechts. Sie ist 4 cm lang und 4 cm breit.'],s:'Die Ecke unten rechts gehört zu beiden Streifen. Lena zieht diese `4 · 4 = 16` cm² doppelt ab, deshalb muss man sie einmal wieder addieren: `a² − 8a + 16`.'},
+ {id:'3-c',q:'Berechne den Flächeninhalt des übrigen Quadrats für `a = 20`.',f:[T('Flächeninhalt in cm²',num(256),120)],h:['Setze 20 für a ein. Welcher der beiden Terme aus a) ist einfacher zu rechnen?','`(20 − 4)² = 16²`'],s:'`(20 − 4)² = 16² = 256`. Das übrige Quadrat ist 256 cm² groß.'}]},
+{t:'Der Weg um das Wasserbecken',s:'Wasserbecken',teil:'A',i:'Um ein quadratisches Wasserbecken mit der Seitenlänge b (in m) führt ringsum ein 2 m breiter Weg.<svg viewBox="0 0 260 190" width="260" role="img" aria-label="Quadratisches Becken mit Seitenlänge b, ringsum ein 2 m breiter Weg" style="margin-top:12px;font-size:16px"><rect x="10" y="5" width="180" height="180" fill="var(--soft)" stroke="var(--blue)" stroke-width="1.5"/><rect x="42" y="37" width="116" height="116" fill="#7db9e8" stroke="var(--blue)" stroke-width="1.5"/><g fill="#14202c"><text x="72" y="100">Becken</text><text x="95" y="147">b</text></g><g fill="currentColor"><text x="82" y="26">Weg</text><text x="198" y="101">2 m breit</text></g><path d="M158 95h32" stroke="var(--red)" stroke-width="3"/></svg>',
+ x:[{id:'4-a',q:'Begründe, dass Becken und Weg zusammen ein Quadrat mit der Seitenlänge `b + 4` bilden. Gib dazu die drei Teilstrecken von links nach rechts an.',f:[T('Weg links',num(2),90),T('Becken',is('b'),90),T('Weg rechts',num(2),90),N('Dein Begründungssatz:')],h:['Gehe in Gedanken einmal quer über die ganze Anlage. Worüber läufst du nacheinander?','Der Weg kommt auf beiden Seiten vor, jedes Mal mit 2 m.'],s:'`2 + b + 2 = b + 4`. Das gilt in beide Richtungen, also ist die ganze Fläche ein Quadrat mit der Seitenlänge `b + 4`.'},
+ {id:'4-b',q:'Stelle einen Term für den Flächeninhalt des Weges auf und vereinfache ihn so weit wie möglich.',f:[T('Fläche des Weges',sum('8b+16'),180)],h:['Weg = große Fläche minus Becken.','`(b + 4)² − b²`. Multipliziere die Klammer aus und fasse zusammen.'],s:'`(b + 4)² − b² = b² + 8b + 16 − b² = 8b + 16`'},
+ {id:'4-c',q:'Das Becken ist 10 m lang. Prüfe, ob Platten für 100 m² ausreichen, um den ganzen Weg zu pflastern.',f:[T('Fläche des Weges in m²',num(96),130),C('Die Platten …',['reichen aus','reichen nicht aus'],0)],h:['Setze `b = 10` in deinen Term aus b) ein.','`8 · 10 + 16`. Vergleiche das Ergebnis mit 100.'],s:'`8 · 10 + 16 = 96`. Der Weg ist 96 m² groß, die Platten reichen rechnerisch aus (ohne Verschnitt).'}]},
+{t:'Von der Summe zum Quadrat',s:'Summe → Quadrat',teil:'B',i:'Schreibe als Quadrat einer Klammer. Notiere zuerst, was a und was b in der Formel ist.<br><b>Beispiel:</b> `x² + 8x + 16` mit `a = x` und `b = 4` ergibt `(x + 4)²`.',
+ x:[quad('1','z² − 20z + 100','z','−','10','Welche Zahl ergibt quadriert 100?'),quad('2','9c² + 6c + 1','3c','+','1','Denk daran: `9c² = (3c)²`.'),quad('3','49 − 28k + 4k²','7','−','2k','Hier steht die Zahl vorne.'),quad('4','4u² + 20uv + 25v²','2u','+','5v','Beide Quadrate enthalten eine Variable.'),quad('5','0,25w² − w + 1','0,5w','−','1','Welche Zahl ergibt quadriert 0,25?'),
+ {id:'5-z',bonus:1,q:'<b>Zusatz:</b> Klammere zuerst einen Faktor aus und schreibe dann mit einem Quadrat: `3r² − 12r + 12`',f:[T('Ergebnis',v=>fak(v),200)],h:['Durch welche Zahl sind 3, 12 und 12 teilbar?','`3 · (r² − 4r + 4)`. Schreibe jetzt die Klammer als Quadrat.'],s:'`3r² − 12r + 12 = 3 · (r² − 4r + 4) = 3 · (r − 2)²`'}]},
+{t:'Passt oder passt nicht?',s:'Passt?',teil:'B',i:'Kann der Term durch Ausmultiplizieren mit der 1. oder 2. binomischen Formel entstanden sein? Falls ja, gib das Quadrat an. Falls nein, ändere <b>einen</b> Summanden so, dass es passt, und gib den ganzen geänderten Term an.',
+ x:[pass('1','x² + 6x + 9',1,'Passt: `(x + 3)²`, denn `2 · x · 3 = 6x`.','`a = x` und `b = 3`. `2 · x · 3 = 6x`.'),pass('2','y² + 5y + 25',0,'Passt nicht. Möglich ist zum Beispiel `y² + 10y + 25 = (y + 5)²`.','`a = y` und `b = 5`. Dann müsste das mittlere Glied `2 · y · 5` sein.'),pass('3','d² − 12d − 36',0,'Passt nicht, denn `b²` ist nie negativ. Möglich ist `d² − 12d + 36 = (d − 6)²`.','Das letzte Glied ist `b²`. Kann ein Quadrat negativ sein?'),pass('4','4e² + 12e + 9',1,'Passt: `(2e + 3)²`, denn `2 · 2e · 3 = 12e`.','`a = 2e` und `b = 3`. `2 · 2e · 3 = 12e`.'),pass('5','t² − 9t + 81',0,'Passt nicht. Möglich ist zum Beispiel `t² − 18t + 81 = (t − 9)²`.','`a = t` und `b = 9`. Dann müsste das mittlere Glied `2 · t · 9` sein.'),pass('6','16 − 8s + s²',1,'Passt: `(4 − s)²`, denn `2 · 4 · s = 8s`.','`a = 4` und `b = s`. `2 · 4 · s = 8s`.')]},
+{t:'Vom Flächeninhalt zur Seitenlänge',s:'Seitenlänge',teil:'B',i:'Ein quadratischer Platz hat den Flächeninhalt `x² + 18x + 81` (in m², x &gt; 0).',
+ x:[{id:'7-a',q:'Bestimme einen Term für die Seitenlänge des Platzes.',f:[T('Seitenlänge',is('x+9'),160)],h:['Schreibe den Flächeninhalt als Quadrat einer Klammer.','`a = x` und `b² = 81`. Was steht also in der Klammer?'],s:'`x² + 18x + 81 = (x + 9)²`, die Seitenlänge ist `x + 9`.'},
+ {id:'7-b',q:'Gib einen Term für den Umfang an.',f:[T('Umfang',is('4x+36'),180)],h:['Ein Quadrat hat vier gleich lange Seiten.','`4 · (x + 9)`'],s:'`4 · (x + 9) = 4x + 36`'},
+ {id:'7-c',q:'Der Platz ist 400 m² groß. Berechne x.',f:[T('x (in m)',num(11),120)],h:['Wie lang ist ein Quadrat mit 400 m² Flächeninhalt?','Die Seite ist 20 m lang, also `x + 9 = 20`.'],s:'`(x + 9)² = 400`. Die Seitenlänge ist positiv, also `x + 9 = 20` und `x = 11`.'}]},
+{t:'Fehler finden',s:'Fehler finden',teil:'C',i:'In jeder Rechnung steckt genau ein Fehler. Finde ihn und gib das richtige Ergebnis an.',
+ x:[err('1','(x + 5)² = x² + 25',['5² ist nicht 25.','Das mittlere Glied fehlt.','Das Vorzeichen vor 25 ist falsch.'],1,'(x+5)^2','`(x + 5) · (x + 5)` ergibt vier Produkte. In der Rechnung stehen nur zwei davon.','Das mittlere Glied `2 · x · 5` fehlt. Richtig: `x² + 10x + 25`'),
+ err('2','(a − 3)² = a² − 6a − 9',['Das mittlere Glied müsste −3a heißen.','Das mittlere Glied müsste +6a heißen.','Das Vorzeichen des letzten Glieds ist falsch.'],2,'(a-3)^2','Was ergibt `(−3) · (−3)`?','`(−3) · (−3) = +9`. Richtig: `a² − 6a + 9`'),
+ err('3','(2y + 7)² = 2y² + 28y + 49',['Im ersten Glied wurde die 2 nicht mitquadriert.','Das mittlere Glied müsste 14y heißen.','7² ist nicht 49.'],0,'(2y+7)^2','Was ergibt `2y · 2y`?','`(2y)² = 4y²`, die 2 wird mitquadriert. Richtig: `4y² + 28y + 49`'),
+ err('4','(4 − k)² = 16 − 4k + k²',['Das letzte Glied müsste −k² heißen.','Im mittleren Glied fehlt der Faktor 2.','4² ist nicht 16.'],1,'(4-k)^2','Das mittlere Glied ist `2ab`, hier also `2 · 4 · k`.','Das mittlere Glied ist `2 · 4 · k = 8k`. Richtig: `16 − 8k + k²`')]},
+{t:'Die Formel im Bild',s:'Formel im Bild',teil:'C',i:'Das große Quadrat hat die Seitenlänge `a + b`.',
+ x:[{id:'9-a',q:'Beschrifte die vier Teilflächen mit ihrem Flächeninhalt.',pic:['a','b'],f:[T('Fläche oben links',is('a^2')),T('Fläche oben rechts',is('ab')),T('Fläche unten links',is('ab')),T('Fläche unten rechts',is('b^2'))],h:['Flächeninhalt = Länge · Breite. Lies beide Seitenlängen am Rand ab.','Oben links: `a · a = a²`. Rechts daneben haben die Seiten die Längen `a` und `b`.'],s:'Oben `a²` und `ab`, unten `ab` und `b²`.'},
+ {id:'9-b',q:'Klicke alle Flächen an, die zusammen den Summanden `2ab` ergeben.',pic:['a','b'],f:[{k:'p',a:[1,2]},N('Erkläre, woher die 2 in 2ab kommt:')],h:['Suche die Flächen mit den Seitenlängen a und b.','Es sind zwei gleich große Rechtecke.'],s:'Die beiden Rechtecke haben die Seitenlängen a und b und sind gleich groß. Zusammen ergeben sie `2ab`.'},
+ {id:'9-c',q:'Tom behauptet: „`(a + b)²` ist dasselbe wie `a² + b²`.“ Prüfe das mit `a = 3` und `b = 2`.',f:[T('(a + b)²',num(25),110),T('a² + b²',num(13),110),T('Unterschied',num(12),110),N('Was hat Tom im Bild vergessen?')],h:['Setze die Zahlen ein. Bei `(a + b)²` rechnest du zuerst die Klammer aus.','`(3 + 2)² = 5²` und `3² + 2² = 9 + 4`.'],s:'`5² = 25`, aber `9 + 4 = 13`. Der Unterschied 12 ist genau `2 · 3 · 2 = 2ab`: Tom hat die beiden Rechtecke vergessen.'}]},
+{t:'Immer, manchmal oder nie?',s:'Immer? Nie?',teil:'C',lab:1,i:'a und b sind beliebige Zahlen, auch 0 und negative Zahlen. Entscheide, ob die Aussage immer, manchmal oder nie stimmt. Mit den Reglern kannst du Beispiele ausprobieren.',
+ x:[imn('1','`(a + b)² = a² + b²`',1,'Probiere auch `a = 0` oder `b = 0`.','Die beiden Seiten unterscheiden sich um `2ab`. Wann ist `2ab = 0`?','Manchmal: nur wenn `2ab = 0` ist, also `a = 0` oder `b = 0`.'),
+ imn('2','`(a − b)² = (b − a)²`',0,'Vergleiche die Werte für mehrere Beispiele.','Multipliziere beide Klammern mit der 2. binomischen Formel aus.','Immer: beide ergeben `a² − 2ab + b²`.'),
+ imn('3','`(a − b)²` ist eine negative Zahl.',2,'Suche mit den Reglern ein Beispiel mit negativem Ergebnis.','Was passiert, wenn man eine Zahl mit sich selbst multipliziert?','Nie: ein Quadrat ist immer null oder positiv.'),
+ imn('4','`(a + b)²` ist größer als `a² + b²`.',1,'Probiere auch eine positive und eine negative Zahl zusammen.','Der Unterschied ist `2ab`. Wann ist `2ab` positiv?','Manchmal: nur wenn a und b das gleiche Vorzeichen haben. Gegenbeispiel: `a = 3`, `b = −1` ergibt 4, aber `a² + b² = 10`.'),
+ imn('5','`(−a − b)² = (a + b)²`',0,'Vergleiche die Werte für mehrere Beispiele.','`−a − b = −(a + b)`. Was passiert mit dem Minuszeichen beim Quadrieren?','Immer: `−a − b` ist die Gegenzahl von `a + b`, und beim Quadrieren fällt das Minuszeichen weg.')]},
+{t:'Zusammenhänge begründen',s:'Begründen',teil:'C',i:'Hier zeigst du, warum die Formeln funktionieren und was man mit ihnen entdecken kann.',
+ x:[{id:'11-a',q:'Schreibe `a − b` als `a + (−b)` und leite die 2. aus der 1. binomischen Formel her:<br>`(a + (−b))² = a² + 2 · a · ❶ + ❷²`',f:[T('❶',is('-b'),90),T('❷',is('-b'),90),T('vereinfacht',sum('(a-b)^2'),200)],h:['Setze in der 1. binomischen Formel überall dort, wo b steht, `(−b)` ein.','`2 · a · (−b) = −2ab`. Und was ergibt `(−b) · (−b)`?'],s:'`a² + 2 · a · (−b) + (−b)² = a² − 2ab + b²`'},
+ {id:'11-b',q:'Mia entdeckt: `31² − 30² = 61` und `30 + 31 = 61`. Prüfe das mit zwei eigenen Zahlen n und begründe es dann allgemein.',f:[T('1. Zahl n',v=>gz(v),90),T('(n + 1)² − n²',(v,x)=>pn(v,x[0]),120),T('2. Zahl n',(v,x)=>gz(v)===true?(wert(v)!==wert(x[0])||'Nimm eine andere Zahl als beim ersten Beispiel.'):gz(v),90),T('(n + 1)² − n²',(v,x)=>pn(v,x[2]),120),T('allgemein: (n + 1)² − n²',sum('2n+1'),190),N('Warum ist das die Summe der beiden Zahlen?')],h:['Beispiel: Für `n = 5` rechnest du `6² − 5²`. Multipliziere für den allgemeinen Fall `(n + 1)²` aus.','`n² + 2n + 1 − n²`. Fasse zusammen.'],s:'Zum Beispiel `6² − 5² = 11` und `11² − 10² = 21`. Allgemein: `(n + 1)² − n² = 2n + 1 = n + (n + 1)`, also die Summe der beiden Zahlen.'},
+ {id:'11-c',q:'In `x² + ▢ · x + 36` fehlt eine Zahl. Der Term soll sich als Quadrat einer Klammer schreiben lassen. Finde beide Möglichkeiten.',f:[T('1. Möglichkeit',(v,x)=>zw(v,x[1]),110),T('2. Möglichkeit',(v,x)=>zw(v,x[0]),110),N('Warum gibt es zwei Möglichkeiten?')],h:['Welche Zahlen ergeben quadriert 36? Es gibt zwei.','`b = 6` oder `b = −6`. Das mittlere Glied ist `2 · x · b`.'],s:'12 und −12: `(x + 6)² = x² + 12x + 36` und `(x − 6)² = x² − 12x + 36`. Sowohl `6²` als auch `(−6)²` ergibt 36.'}]}
+];
+// ---------- Terme lesen und vergleichen ----------
+const nrm=s=>String(s).toLowerCase().replace(/\s/g,'').replace(/[−–—]/g,'-').replace(/[·×⋅]/g,'*').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\[/g,'(').replace(/\]/g,')');
+const mul=(p,q)=>{const r={};for(const a in p)for(const b in q){const k=[...a+b].sort().join('');r[k]=(r[k]||0)+p[a]*q[b]}return r};
+const cl=p=>{const r={};for(const k in p)if(Math.abs(p[k])>1e-9)r[k]=p[k];return r};
+function P(str){const s=nrm(str);let i=0;const bad=()=>{throw 0};
+ const ex=()=>{let r={},g=1;if(s[i]==='-'||s[i]==='+')g=s[i++]==='-'?-1:1;for(;;){const t=te();for(const k in t)r[k]=(r[k]||0)+g*t[k];if(s[i]==='+')g=1;else if(s[i]==='-')g=-1;else return r;i++}};
+ const te=()=>{let r=po();while(i<s.length&&!'+-)'.includes(s[i])){if(s[i]==='*'){i++;r=mul(r,po())}else if(s[i]==='/'){i++;const d=cl(po());if(Object.keys(d).join()!==''||!d[''])bad();r=mul(r,{'':1/d['']})}else r=mul(r,po())}return r};
+ const po=()=>{let r=at();while(s[i]==='^'){i++;const m=/^\d/.exec(s.slice(i));if(!m)bad();i++;let b=r;r={'':1};for(let n=+m[0];n--;)r=mul(r,b)}return r};
+ const at=()=>{if(s[i]==='('){i++;const r=ex();if(s[i++]!==')')bad();return r}const m=/^\d+(\.\d+)?/.exec(s.slice(i));if(m){i+=m[0].length;return{'':+m[0]}}if(/[a-z]/.test(s[i]||''))return{[s[i++]]:1};bad()};
+ if(!s)bad();const r=ex();if(i<s.length)bad();return cl(r)}
+const eq=(p,q)=>[...new Set([...Object.keys(p),...Object.keys(q)])].every(k=>Math.abs((p[k]||0)-(q[k]||0))<1e-7);
+const LES='Das kann ich nicht lesen. Prüfe Klammern und Rechenzeichen.';
+const tryP=s=>{try{return P(s)}catch{return null}};
+const wert=v=>{const p=tryP(nrm(v).replace(/^[a-z]=/,'').replace(/(cm|m)(\^2)?$/,''));return p&&Object.keys(p).every(k=>k==='')?(p['']||0):NaN};
+const isSq=s=>{const m=/^\(([^()]+)\)(?:\^2|\*?\(([^()]+)\))$/.exec(nrm(s));return !!m&&(!m[2]||eq(tryP(m[1])||{},tryP(m[2])||{q:1}))};
+const glieder=s=>nrm(s).replace(/^[+-]/,'').split(/[+-]/).length;
+function chk(v,c){
+ if('n' in c){const w=wert(v);return isNaN(w)?'Hier wird eine Zahl erwartet.':Math.abs(w-c.n)<1e-9}
+ const z=P(c.p),p=tryP(v);if(!p)return LES;
+ if(eq(p,z)){if(c.form==='sq'&&!isSq(v))return 'Der Wert stimmt. Schreibe ihn noch als Quadrat einer Klammer.';
+  if(c.form==='sum'&&(/\(/.test(nrm(v))||glieder(v)!==Object.keys(z).length))return 'Der Wert stimmt. Schreibe ihn noch ohne Klammer und fasse zusammen.';return true}
+ if(c.form==='sum'&&Object.keys(z).length===3){const k=Object.keys(z).find(k=>k&&k.length!==2||k.length===2&&k[0]!==k[1]);
+  if(!p[k])return 'Schau auf das mittlere Glied: Es fehlt.';if(Math.abs(p[k]+z[k])<1e-9)return 'Prüfe das Vorzeichen des mittleren Glieds.';if(Math.abs(2*p[k]-z[k])<1e-9)return 'Schau auf das mittlere Glied: Dort fehlt der Faktor 2.'}
+ if(c.form==='sq'&&isSq(v)){const k=Object.keys(z).find(k=>!p[k]||Math.abs(p[k]-z[k])>1e-9);if(k&&Math.abs((p[k]||0)+z[k])<1e-9)return 'Fast richtig: Prüfe das Rechenzeichen in der Klammer.'}
+ return false}
+const teile=s=>/^\((\d+(?:\.\d+)?)([+-])(\d+(?:\.\d+)?)\)(\^2)?$/.exec(nrm(s).replace(/^([^()]+)$/,'($1)'));
+function zer(v,n){const m=teile(v);if(!m)return 'Schreibe die Zerlegung so: (30 + 1)²';if(!m[4])return 'Vergiss das Quadrat nicht: (… )²';return Math.abs((m[2]==='+'?+m[1]+ +m[3]:m[1]-m[3])-n)<1e-9||'Die Klammer ergibt nicht '+n+'.'}
+function rech(v,z,n){const m=teile(z||'');if(!m)return 'Gib zuerst die Zerlegung an.';const p=tryP(v);if(!p)return LES;
+ const t=(nrm(v).match(/[+-]?[^+-]+/g)||[]).map(wert),s=[m[1]*m[1],(m[2]==='+'?2:-2)*m[1]*m[3],m[3]*m[3]];if(t.length!==3)return 'Hier stehen drei Zahlen: a², 2ab und b².';
+ const o=a=>[...a].sort((x,y)=>x-y);return o(t).every((x,i)=>Math.abs(x-o(s)[i])<1e-9)}
+function ab(x,t){const a=tryP(x[0]),b=tryP(x[1]),z=P(t);if(!a||!b)return 'Gib a und b an.';const s=mul(a,a),q=mul(b,b),m=mul(a,b),g=f=>{const r={...s};for(const k in q)r[k]=(r[k]||0)+q[k];for(const k in m)r[k]=(r[k]||0)+f*m[k];return r};return eq(g(2),z)||eq(g(-2),z)}
+function fix(v,t){const p=tryP(v),z=P(t);if(!p)return LES;const s=/\(/.test(nrm(v));if(eq(p,z))return 'Das ist noch der alte Term. Ändere einen Summanden.';
+ const ks=Object.keys(z),d=[...new Set([...ks,...Object.keys(p)])].filter(k=>Math.abs((p[k]||0)-(z[k]||0))>1e-9);if(d.length!==1)return 'Ändere nur einen Summanden und lass die anderen beiden stehen.';
+ const x=ks.find(k=>k.length===1),A=p[x+x]||0,B=p[x]||0,c=p['']||0;if(!(A>0&&c>0&&B&&Math.abs(B*B-4*A*c)<1e-7))return false;return !s||'Gute Idee. Schreibe den geänderten Term noch als Summe.'}
+function fak(v){const p=tryP(v);if(!p)return LES;if(!eq(p,P('3r^2-12r+12')))return false;const s=nrm(v).replace(/\*/g,'');return /^3\([^()]+\)(\^2|\([^()]+\))$/.test(s)||/^\([^()]+\)\^23$/.test(s)||'Der Wert stimmt. Schreibe ihn noch als 3 · (…)².'}
+const gz=v=>Number.isInteger(wert(v))||'Wähle eine ganze Zahl.';
+const pn=(v,n)=>{const w=wert(v),m=wert(n);return isNaN(m)?'Wähle zuerst n.':isNaN(w)?'Hier wird eine Zahl erwartet.':Math.abs(w-2*m-1)<1e-9};
+const zw=(v,o)=>{const w=wert(v);return Math.abs(w)===12&&(w!==wert(o||'')||'Das ist zweimal dieselbe Zahl.')};
+// ---------- Anzeige ----------
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=s=>s.replace(/`([^`]+)`/g,'<span class="m">$1</span>');
+const KEY='binomische-formeln-1-2',WAIT=30,ALL=A.flatMap(a=>a.x),BY=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const leer=()=>({tab:0,sec:0,name:'',i:{}});let S=leer();
+const I=id=>S.i[id]??={v:[],h:0,t:0,ok:0,sol:0,fb:null,mk:[]};
+const pkt=id=>{const s=I(id);return s.ok?1-s.h*.25:0},zahl=n=>String(n).replace('.',',');
+const uhr=s=>[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+function feld(x,f,i){const id='f'+x.id+'-'+i;
+ if(f.k==='t')return `<label class="f"><span>${f.l}</span><input id="${id}" data-i="${i}" style="width:${f.w}px" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`;
+ if(f.k==='c')return `<div class="ch" role="group" aria-label="${f.l}"><p>${f.l}</p>${f.o.map((o,j)=>`<button type="button" data-c="${i}" data-j="${j}" aria-pressed="false">${o}</button>`).join('')}</div>`;
+ if(f.k==='n')return `<label class="note">${f.l}<textarea id="${id}" data-i="${i}"></textarea></label>`;return ''}
+function item(x,n){const pk=x.f[0].k==='p',cells=x.pic?[0,1,2,3].map(j=>pk?`<button type="button" class="cell" data-p="${j}" aria-pressed="false" aria-label="Teilfläche ${['oben links','oben rechts','unten links','unten rechts'][j]}"></button>`:`<div class="cell"><input id="f${x.id}-${j}" data-i="${j}" aria-label="${x.f[j].l}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`):0;
+ const pic=x.pic?`<div class="pic"><span></span><span>${x.pic[0]}</span><span>${x.pic[1]}</span><span>${x.pic[0].length>1?'':x.pic[0]}</span>${cells[0]+cells[1]}<span>${x.pic[1]}</span>${cells[2]+cells[3]}</div>`:'';
+ return `<section class="it" id="i${x.id}" data-id="${x.id}"><div class="q">${x.bonus?'':`<b class="n">${'abcdef'[n]})</b>`}${M(x.q)}</div>${pic}<div class="fs">${x.pic&&!pk?'':x.f.map((f,i)=>feld(x,f,i)).join('')}</div><div class="ks"></div><div class="act"><button type="button" class="go" data-a="chk">Prüfen</button><button type="button" data-a="h1">Hilfe 1</button><button type="button" data-a="h2">Hilfe 2</button><button type="button" data-a="sol">Lösung</button></div><div class="out" aria-live="polite"></div></section>`}
+const LAB=`<div class="hd lab"><div><label>a = <b id="la">3</b><input type="range" id="ra" min="-5" max="5" value="3"></label><label>b = <b id="lb">2</b><input type="range" id="rb" min="-5" max="5" value="2"></label></div><dl id="lv"></dl></div>`;
+$('#main').innerHTML=A.map((a,k)=>`<div role="tabpanel" id="p${k}" aria-labelledby="t${k}" hidden><p class="teil">Teil ${a.teil}: ${{A:'Anwendung',B:'Rückwärtsrechnen',C:'Verständnis'}[a.teil]}</p><h2>Aufgabe ${k+1}: ${a.t}</h2><div class="in">${M(a.i)}</div>${a.lab?LAB:''}${a.x.map(item).join('')}<div class="nx">${k?`<button type="button" data-t="${k-1}">Zurück</button>`:'<span></span>'}<button type="button" data-t="${k+1}">${k<10?'Weiter zu Aufgabe '+(k+2):'Zum Ergebnis'}</button></div></div>`).join('')+`<div role="tabpanel" id="p11" aria-labelledby="t11" hidden></div>`;
+$('#tabs').innerHTML=[...A.map(a=>a.s),'Ergebnis'].map((s,k)=>`<button type="button" role="tab" id="t${k}" data-t="${k}" aria-controls="p${k}">${k<11?k+1+' ':''}${s}<i></i></button>`).join('');
+const fertig=a=>a.x.filter(x=>I(x.id).ok||I(x.id).sol).length;
+function kopfz(){$('#pts').textContent=zahl(ALL.reduce((s,x)=>s+pkt(x.id),0));A.forEach((a,k)=>{$('#t'+k+' i').textContent=fertig(a)+'/'+a.x.length})}
+function zeig(id){const x=BY[id],s=I(id),e=$('#i'+id),zu=s.ok||s.sol;
+ e.querySelectorAll('[data-i]').forEach(n=>{const i=+n.dataset.i,v=s.v[i]??'';if(n.value!==v)n.value=v;if(n.tagName==='INPUT')n.disabled=!!zu;n.classList.toggle('ok',s.mk[i]===1);n.classList.toggle('no',s.mk[i]===0)});
+ e.querySelectorAll('[data-c]').forEach(n=>{const i=+n.dataset.c,on=s.v[i]===+n.dataset.j;n.setAttribute('aria-pressed',on);n.disabled=!!zu;n.classList.toggle('ok',on&&s.mk[i]===1);n.classList.toggle('no',on&&s.mk[i]===0)});
+ e.querySelectorAll('[data-p]').forEach(n=>{n.setAttribute('aria-pressed',(s.v[0]||[]).includes(+n.dataset.p));n.disabled=!!zu});
+ if(zu)e.querySelector('.ks').innerHTML='';
+ e.querySelector('.act').hidden=!!zu;
+ e.querySelector('.out').innerHTML=(s.fb?`<p class="fb ${s.ok?'g':'b'}">${esc(s.fb)}</p>`:'')+x.h.slice(0,s.h).map((h,i)=>`<div class="hint"><b>Hilfe ${i+1}:</b> ${M(h)}</div>`).join('')+(zu?`<div class="sol"><b>Lösung:</b> ${M(x.s)}</div>`:'');
+ knopf(id)}
+function knopf(id){const s=I(id),e=$('#i'+id);if(s.ok||s.sol)return;const r=Math.max(0,WAIT-Math.floor((Date.now()-s.t)/1000));
+ ['h1','h2','sol'].forEach((a,k)=>{const b=e.querySelector(`[data-a=${a}]`),n=['Hilfe 1','Hilfe 2','Lösung'][k];b.disabled=s.h!==k||r>0;b.textContent=s.h===k&&r>0?`${n} (${r} s)`:n;b.hidden=s.h>k})}
+function pruef(id){const x=BY[id],s=I(id),msg=[];let leerf=0;s.mk=x.f.map((f,i)=>{const v=s.v[i];if(f.k==='n')return null;
+  if(f.k==='p'){if(!v?.length){leerf=1;return null}const g=[...v].sort().join()===f.a.join();if(!g)msg.push('Die Auswahl der Flächen stimmt noch nicht.');return +g}
+  if(f.k==='c'){if(v==null){leerf=1;return null}return +(v===f.a)}
+  if(!String(v??'').trim()){leerf=1;return null}const r=typeof f.c==='function'?f.c(v,s.v):chk(v,f.c);if(typeof r==='string')msg.push(r);return +(r===true)});
+ const nf=s.mk.includes(0);if(!nf&&!leerf){s.ok=1;const p=pkt(id);s.fb='Richtig! '+(p===1?'1 Punkt':zahl(p)+' Punkte')+'.'}
+ else s.fb=msg[0]||(nf?'Noch nicht richtig. Prüfe die rot markierten Stellen.':'So weit richtig. Fülle noch die leeren Felder aus.');
+ if(leerf&&!nf&&!s.mk.includes(1))s.fb='Fülle zuerst die Felder aus.';
+ zeig(id);kopfz();save()}
+function stufe(p){return p>=85?['Pokal','Sehr gut!','pokal']:p>=70?['Medaille','Gut!','medaille']:p>=50?['Olivenkranz','Zufriedenstellend','kranz']:['Ananas','Da geht noch was. Übe weiter!','ananas']}
+const BILD={pokal:'<path d="M42 22h66v30a33 33 0 0 1-66 0z" fill="#e8b923"/><path d="M75 22h33v30a33 33 0 0 1-33 33z" fill="#c99a12"/><path d="M42 30H24c0 22 8 32 22 34M108 30h18c0 22-8 32-22 34" fill="none" stroke="#c99a12" stroke-width="7"/><path d="M69 84h12v22H69z" fill="#c99a12"/><path d="M50 106h50v10H50zM42 116h66v14H42z" fill="#8a5a24"/>',medaille:'<path d="M48 12h22l14 46H66zM102 12H80L66 58h18z" fill="#c0262e"/><circle cx="75" cy="92" r="38" fill="#b9c3cc"/><circle cx="75" cy="92" r="29" fill="#dfe6ec"/><path d="M75 72l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#8795a2"/>',kranz:'<path d="M75 128C28 120 18 70 40 28M75 128c47-8 57-58 35-100" fill="none" stroke="#5a7d2a" stroke-width="5"/><g fill="#7ba23a">'+[[34,40,-25],[25,62,-5],[27,86,15],[40,108,40],[60,122,65]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="15" transform="rotate(${r-20} ${x} ${y})"/><ellipse cx="${150-x}" cy="${y}" rx="7" ry="15" transform="rotate(${20-r} ${150-x} ${y})"/>`).join('')+'</g><circle cx="46" cy="66" r="6" fill="#3f5520"/><circle cx="104" cy="66" r="6" fill="#3f5520"/>',ananas:'<path d="M75 52C60 40 58 24 46 16c14 0 20 6 24 14 0-12 2-20 5-26 3 6 5 14 5 26 4-8 10-14 24-14-12 8-14 24-29 36z" fill="#4f8a35"/><ellipse cx="75" cy="94" rx="33" ry="44" fill="#eeb02c"/><path d="M47 72l48 58M44 92l34 44M60 56l46 52M103 72l-48 58M106 92l-34 44M90 56l-46 52" stroke="#b87a14" stroke-width="3" fill="none"/>'};
+const eingabe=(x,s)=>x.f.map((f,i)=>{const v=s.v[i];if(v==null||v===''||v.length===0)return '';const t=f.k==='c'?f.o[v]:f.k==='p'?v.map(j=>['oben links','oben rechts','unten links','unten rechts'][j]).join(' und '):v;return (f.l&&f.k==='t'?f.l+': ':f.k==='n'?'Begründung: ':'')+t}).filter(Boolean).join(' | ');
+function ergebnis(){const P0=ALL.filter(x=>!x.bonus).length,sum=ALL.reduce((s,x)=>s+pkt(x.id),0),pr=Math.min(100,Math.round(sum/P0*100)),[w,t,b]=stufe(pr),r=ALL.filter(x=>I(x.id).ok).length;
+ const z=A.map((a,k)=>{const c=f=>a.x.filter(f).length;return `<tr><td>${k+1} ${a.s}</td><td>${c(x=>I(x.id).ok)}/${a.x.length}</td><td>${a.x.reduce((s,x)=>s+I(x.id).h,0)}</td><td>${c(x=>I(x.id).sol)}</td><td>${zahl(a.x.reduce((s,x)=>s+pkt(x.id),0))}</td></tr>`}).join('');
+ $('#p11').innerHTML=`<div class="hd cert"><svg viewBox="0 0 150 145" role="img" aria-label="${w}">${BILD[b]}</svg><div><p class="teil">Urkunde: Binomische Formeln 1 und 2</p><strong>${esc(S.name)||'Ohne Namen'}</strong><p>${w}: ${t}</p><p><b>${zahl(sum)} von ${P0} Punkten (${pr} %)</b><br>${r} richtig, ${ALL.length-r} nicht richtig oder offen<br>Zeit ${uhr(S.sec)}, ${new Date().toLocaleDateString('de-DE')}</p></div></div>
+ <div class="hd"><table><thead><tr><th>Aufgabe</th><th>richtig</th><th>Hilfen</th><th>Lösung</th><th>Punkte</th></tr></thead><tbody>${z}</tbody></table></div>
+ <div class="hd"><h3>Deine Antworten</h3><ul class="ans">${A.map((a,k)=>a.x.map((x,n)=>{const s=I(x.id);return `<li><b>${k+1}${x.bonus?' Zusatz':'abcdef'[n]}</b> (${s.ok?'richtig':s.sol?'Lösung angesehen':'offen'}) ${esc(eingabe(x,s))}</li>`}).join('')).join('')}</ul></div>
+ <div class="act np">${self===top?'<button type="button" class="go" id="prn">Als PDF speichern oder drucken</button>':'<button type="button" class="go" id="cpy">Ergebnis als Text kopieren</button>'}<button type="button" id="neu">Neu beginnen</button></div><p id="msg" class="np" role="status"></p>`}
+function auf(k,foc){S.tab=k=Math.max(0,Math.min(11,k));for(let j=0;j<12;j++){$('#p'+j).hidden=j!==k;const t=$('#t'+j);t.setAttribute('aria-selected',j===k);t.tabIndex=j===k?0:-1}
+ if(k<11)A[k].x.forEach(x=>{I(x.id).t||=Date.now();zeig(x.id)});else ergebnis();
+ const b=$('#tabs'),t=$('#t'+k);if(b.scrollWidth>b.clientWidth)b.scrollLeft=t.offsetLeft-b.offsetLeft-60;if(foc)t.focus();save()}
+function labor(){const a=+$('#ra').value,b=+$('#rb').value,m=n=>String(n).replace('-','−');$('#la').textContent=m(a);$('#lb').textContent=m(b);$('#lv').innerHTML=[['(a + b)²',(a+b)**2],['a² + b²',a*a+b*b],['(a − b)²',(a-b)**2],['(b − a)²',(b-a)**2],['(−a − b)²',(-a-b)**2]].map(([t,w])=>`<dt>${t}</dt><dd>${w}</dd>`).join('')}
+const idOf=e=>e.target.closest('[data-id]')?.dataset.id;
+let letzt=null;
+const tasten=n=>{const e=n.closest('.it');document.querySelectorAll('.ks').forEach(k=>{if(!e.contains(k))k.innerHTML=''});letzt=n;const k=e.querySelector('.ks');if(!k.innerHTML)k.innerHTML='<div class="keys">'+[...'²()+−·'].map(c=>`<button type="button" data-k="${c}" aria-label="${c} einfügen">${c}</button>`).join('')+'</div>'};
+addEventListener('focusin',e=>{if(e.target.matches('.it input[data-i]'))tasten(e.target)});
+addEventListener('pointerdown',e=>{if(e.target.closest('[data-k]'))e.preventDefault()});
+addEventListener('input',e=>{const n=e.target;if(n.id==='name'){S.name=n.value;save();return}if(n.type==='range'){labor();return}const id=idOf(e);if(!id)return;
+ if(n.tagName==='INPUT'){const ers=t=>t.replace(/\^2/g,'²').replace(/\*/g,'·').replace(/-/g,'−'),v=ers(n.value);if(v!==n.value){const p=ers(n.value.slice(0,n.selectionStart)).length;n.value=v;n.setSelectionRange(p,p)}}
+ const s=I(id),i=+n.dataset.i;s.v[i]=n.value;if(n.tagName==='INPUT'){s.mk[i]=null;n.classList.remove('ok','no')}save()});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.it input')){pruef(idOf(e));return}
+ if(e.target.matches('[role=tab]')){const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();auf((S.tab+d+12)%12,1)}}});
+let sicher=0;
+addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=idOf(e);
+ if(d.t!=null){auf(+d.t);if(!b.matches('[role=tab]'))scrollTo(0,$('nav').offsetTop);return}
+ if(d.k&&letzt){letzt.focus();letzt.setRangeText(d.k,letzt.selectionStart,letzt.selectionEnd,'end');letzt.dispatchEvent(new Event('input',{bubbles:true}));return}
+ if(id){const s=I(id);if(d.c!=null){s.v[+d.c]=+d.j;s.mk[+d.c]=null;s.fb=null;zeig(id);save()}
+  else if(d.p!=null){const v=s.v[0]||[],p=+d.p;s.v[0]=v.includes(p)?v.filter(q=>q!==p):[...v,p];s.fb=null;zeig(id);save()}
+  else if(d.a==='chk')pruef(id);
+  else if(d.a==='h1'||d.a==='h2'){s.h++;s.t=Date.now();zeig(id);save()}
+  else if(d.a==='sol'){s.sol=1;s.fb=null;zeig(id);kopfz();save()}return}
+ if(b.id==='prn')print();
+ if(b.id==='cpy'){try{await navigator.clipboard.writeText([...document.querySelectorAll('#p11 .hd')].map(n=>n.innerText).join('\n\n'));$('#msg').textContent='Kopiert. Du kannst das Ergebnis jetzt einfügen.'}catch{$('#msg').textContent='Kopieren ging nicht. Markiere den Text und kopiere ihn von Hand.'}}
+ if(b.id==='neu'){if(!sicher){sicher=1;b.textContent='Wirklich alles löschen?';setTimeout(()=>{sicher=0;if(b.isConnected)b.textContent='Neu beginnen'},4000)}else{sicher=0;S=leer();$('#name').value='';kopfz();$('#time').textContent='00:00';auf(0);scrollTo(0,0)}}});
+setInterval(()=>{if(document.hidden)return;if(S.tab<11){S.sec++;$('#time').textContent=uhr(S.sec);A[S.tab].x.forEach(x=>knopf(x.id));if(S.sec%5===0)save()}},1000);
+const start=d=>{let g=d?.i?d:null;if(!g)try{g=JSON.parse(localStorage.getItem(KEY))}catch{}if(g?.i)S={...leer(),...g};$('#name').value=S.name;$('#time').textContent=uhr(S.sec);labor();kopfz();auf(S.tab)};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(start);else start(hot?.data);
+}</script>
+</body></html>
